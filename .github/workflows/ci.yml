@@ -66,11 +66,16 @@ jobs:
           path: outputs/
 
   comparison:
-    name: "Reproduction 2/3: comparison models (steps 32-34)"
+    name: "Reproduction 2/3: comparison step ${{ matrix.step }} of 14 (steps 32-34)"
     if: github.event_name == 'workflow_dispatch' && inputs.reproduce
     needs: tests
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        # one runner per entry of sahel_signals.paper.COMPARISON_STEPS
+        step: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -83,23 +88,18 @@ jobs:
           for s in 07_density_signals 14_path_a_exceedance; do
             uv run python -c "import pathlib, reproduce; d = pathlib.Path('outputs/logs'); d.mkdir(parents=True, exist_ok=True); reproduce.run_step('scripts/analysis/$s.py', d)"
           done
-      - name: Comparison models, in parallel
+      - name: Comparison step ${{ matrix.step }}
         run: |
           uv run python - <<'EOF'
-          import pathlib
-          from concurrent.futures import ThreadPoolExecutor
-          import reproduce
+          import pathlib, reproduce
           from sahel_signals.paper import COMPARISON_ENV, COMPARISON_STEPS
           reproduce.EXTRA_ENV.update(COMPARISON_ENV)
-          d = pathlib.Path("outputs/logs")
-          with ThreadPoolExecutor(len(COMPARISON_STEPS)) as ex:
-              for f in [ex.submit(reproduce.run_step, s, d) for s in COMPARISON_STEPS]:
-                  f.result()
+          reproduce.run_step(COMPARISON_STEPS[${{ matrix.step }} - 1], pathlib.Path("outputs/logs"))
           EOF
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: comparison-outputs
+          name: comparison-outputs-${{ matrix.step }}
           path: outputs/intermediate/
 
   verify:
@@ -118,7 +118,8 @@ jobs:
           path: outputs/
       - uses: actions/download-artifact@v4
         with:
-          name: comparison-outputs
+          pattern: comparison-outputs-*
+          merge-multiple: true
           path: outputs/intermediate/
       - run: uv run python reproduce.py --stage tables
       - run: uv run python reproduce.py --stage verify

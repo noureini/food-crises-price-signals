@@ -6,6 +6,7 @@ Reproduce every figure and table of the paper and its SI Appendix.
     python reproduce.py --stage data             # run a single stage
     python reproduce.py --stage analysis --from 26   # resume the analysis at step 26
     python reproduce.py --stage verify           # only compare outputs/ with reference/
+    python reproduce.py --jobs 8                 # run up to 8 comparison steps in parallel
 
 Stages
 ------
@@ -20,7 +21,9 @@ analysis    Run scripts/analysis/01..31: density forecasts and signals, figures,
             region-level household design.
 comparison  Run scripts/analysis/32..34 with the trained comparison networks in
             models/comparison/ (SI S22-S24).  Skipped, with a message, when that
-            folder is absent.
+            folder is absent.  Its 14 steps (one per comparison model, then 33
+            and 34) are independent; --jobs N runs up to N of them at once (one
+            CPU core and about 1 GB of RAM each).
 tables      Write the LaTeX tables of the region-level design and the SI
             (scripts/analysis/35..36).
 verify      Compare the regenerated tables (and the data behind each figure) with
@@ -39,6 +42,7 @@ import os
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -97,6 +101,17 @@ def run_step(step: str, log_dir: Path) -> float:
     return dt
 
 
+def run_steps(steps: list[str], log_dir: Path, jobs: int = 1) -> None:
+    """Run independent steps, up to `jobs` at a time; results do not depend on `jobs`."""
+    if jobs <= 1:
+        for s in steps:
+            run_step(s, log_dir)
+        return
+    with ThreadPoolExecutor(min(jobs, len(steps))) as ex:
+        for f in [ex.submit(run_step, s, log_dir) for s in steps]:
+            f.result()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -105,6 +120,8 @@ def main() -> None:
                     help="refit the main MDN into models_retrained/ and use it for the analysis")
     ap.add_argument("--from", dest="start", type=int, default=1,
                     help="first analysis step to run (e.g. 26)")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="run up to N comparison steps (32-34) in parallel (default 1)")
     args = ap.parse_args()
 
     if args.retrain or args.stage == "model":
@@ -135,8 +152,7 @@ def main() -> None:
                       "trained comparison networks; see README)")
                 continue
             EXTRA_ENV.update(COMPARISON_ENV)
-            for s in COMPARISON_STEPS:
-                run_step(s, log_dir)
+            run_steps(COMPARISON_STEPS, log_dir, args.jobs)
         elif stage == "tables":
             for s in TABLE_STEPS:
                 run_step(s, log_dir)

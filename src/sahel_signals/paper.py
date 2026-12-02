@@ -66,10 +66,12 @@ ANALYSIS_STEPS = [
 # model on CPU: scripts/model/train_comparison_models.sh).
 COMPARISON_ENV = {"COMPARISON_MODELS_ROOT": "models/comparison"}
 COMPARISON_MODEL_DIR = "models/comparison"
+# One step per model; the steps are independent, so `reproduce.py --jobs N`
+# runs N of them at once (longest first).
 COMPARISON_STEPS = [
-    "scripts/analysis/32_comparison_model_scores.py paper K1 arimax_het",
-    "scripts/analysis/32_comparison_model_scores.py nn0 nn1 hav3 cty3 tt3 ttc3",
-    "scripts/analysis/32_comparison_model_scores.py o2011 o2014 o2017",
+    *(f"scripts/analysis/32_comparison_model_scores.py {m}"
+      for m in ("paper", "K1", "nn0", "nn1", "hav3", "cty3", "tt3", "ttc3",
+                "o2011", "o2014", "o2017", "arimax_het")),
     "scripts/analysis/33_comparison_model_regressions.py",
     "scripts/analysis/34_spatial_holdout.py",
 ]

@@ -11,7 +11,7 @@ figure and table with the version in the paper:
 
 ```bash
 uv sync --frozen
-uv run python reproduce.py
+uv run python reproduce.py --jobs 8    # --jobs N: N comparison models at once (1 core, ~1 GB each)
 ```
 
 Archived on Zenodo: DOI to be added on release. Licence: code MIT; author-built data
@@ -83,7 +83,7 @@ access; see [`scripts/acquire/README.md`](scripts/acquire/README.md)).
 | Stage | Runtime |
 |---|---|
 | data | under 1 minute |
-| analysis (steps 01–31) | to be completed |
+| analysis (steps 01–31) | 1 h 42 min (laptop); 1 h 40 min (GitHub runner) |
 | comparison (steps 32–34) | to be completed |
 | tables and verification | under 1 minute |
 
@@ -95,6 +95,10 @@ uv sync --frozen
 
 # 2. Reproduce everything (data -> analysis -> comparison models -> tables -> verification)
 uv run python reproduce.py
+
+# Same, with up to 8 of the 14 independent comparison-model steps (32-34) at once;
+# each step uses one CPU core and about 1 GB of RAM. Results do not depend on --jobs.
+uv run python reproduce.py --jobs 8
 
 # Single stages
 uv run python reproduce.py --stage data
