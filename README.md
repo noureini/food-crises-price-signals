@@ -1,6 +1,6 @@
 # Predicting Food Crises Using Price Signals — replication package
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24748526.svg)](https://doi.org/10.5281/zenodo.24748526)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24748525.svg)](https://doi.org/10.5281/zenodo.24748525)
 
 Code, data and trained models for
 
@@ -16,7 +16,7 @@ uv sync --frozen
 uv run python reproduce.py --jobs 8    # --jobs N: N comparison models at once (1 core, ~1 GB each)
 ```
 
-Archived on Zenodo: [doi:10.5281/zenodo.24748526](https://doi.org/10.5281/zenodo.24748526) (v1.0.0; all versions: [doi:10.5281/zenodo.24748525](https://doi.org/10.5281/zenodo.24748525)).
+Archived on Zenodo: [doi:10.5281/zenodo.24748525](https://doi.org/10.5281/zenodo.24748525) (resolves to the latest version; each version also has its own DOI).
 Licence: code MIT; author-built data
 CC BY 4.0; third-party data under their providers' licences (see
 [`data/README.md`](data/README.md)).

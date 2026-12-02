@@ -11,8 +11,8 @@ validation data (`scripts/model/train_comparison_model.py`). Layout as
 | Folder | Model in the SI |
 |---|---|
 | `K1` | Single-component Laplace network (K = 1, own search) |
-| `hav3` | 3 nearest markets by distance (paper rule, rebuilt) |
-| `cty3` | 3 nearest markets within the country |
+| `hav3` | 3 nearest markets by distance |
+| `cty3` | 3 nearest markets by distance, within the country |
 | `tt3` | 3 quickest markets by travel time |
 | `ttc3` | 3 quickest markets by travel time, within the country |
 | `nn1` | Nearest market only |

@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite the article below and this replication package."
 title: "Replication package for: Predicting Food Crises Using Price Signals: A Machine Learning Application in the Sahel Region of West Africa"
 type: software
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-02
-doi: 10.5281/zenodo.24748526
+doi: 10.5281/zenodo.24748525
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24748525

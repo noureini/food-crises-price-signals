@@ -86,7 +86,7 @@ def variant_data(cfg, v):
     elif v == "nn1":
         f = [x for x in feats if x not in CV.NN[2:]]
     elif v in ("hav3", "cty3", "tt3", "ttc3"):
-        # hav3: paper rule (3 nearest by great-circle distance) computed from coordinates,
+        # hav3: 3 nearest by great-circle distance, computed from coordinates,
         #       the comparator for cty3 / tt3 (same feature construction);
         # cty3: 3 nearest within the same country (borders limit household access);
         # tt3 : 3 nearest by motorised travel time (data/derived/market_travel_time.csv).

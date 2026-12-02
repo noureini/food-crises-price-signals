@@ -83,8 +83,8 @@ def _main_k():
 VLAB = {"paper": f"Main model ($K={_main_k()}$)",
         "K1": "Single-component Laplace network ($K=1$, own search)",
         "arimax_het": "Heteroskedastic ARIMAX (Gaussian)"}
-NLAB = {"hav3": "3 nearest by distance (paper rule, rebuilt)",
-        "cty3": "3 nearest within country",
+NLAB = {"hav3": "3 nearest by distance",
+        "cty3": "3 nearest by distance, within country",
         "tt3": "3 quickest by travel time",
         "ttc3": "3 quickest by travel time, within country",
         "nn1": "Nearest market only",
