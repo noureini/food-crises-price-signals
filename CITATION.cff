@@ -3,6 +3,7 @@ message: "If you use this code or data, please cite the article below and this r
 title: "Replication package for: Predicting Food Crises Using Price Signals: A Machine Learning Application in the Sahel Region of West Africa"
 type: software
 version: 1.0.0
+date-released: 2026-12-02
 license: MIT
 repository-code: "https://github.com/noureini/food-crises-price-signals"
 authors:

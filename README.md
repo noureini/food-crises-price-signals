@@ -133,8 +133,8 @@ network inference differs in the last bits across CPUs).
   `uv run python reproduce.py --retrain`.
 * `models/comparison/` — the comparison networks of SI S22–S24, each trained with
   the same protocol: single-component Laplace network, market-connection variants,
-  rolling origins and spatial holdout. Retraining takes about a day per model on
-  CPU: `bash scripts/model/train_comparison_models.sh <variant>` and
+  rolling origins and spatial holdout. To retrain them on CPU:
+  `bash scripts/model/train_comparison_models.sh <variant>` and
   `bash scripts/model/train_spatial_holdout.sh`.
 
 ## Exhibits
@@ -215,5 +215,6 @@ Please cite the article and this package (see [`CITATION.cff`](CITATION.cff)).
 
 ## Licence
 
-Code: MIT (see [`LICENSE`](LICENSE)). Data compiled or derived by the authors:
-CC BY 4.0. Third-party data: as listed in [`data/README.md`](data/README.md).
+Code: MIT (see [`LICENSE`](LICENSE)). Data compiled or derived by the authors and
+the trained models: CC BY 4.0 (see [`LICENSE-DATA.md`](LICENSE-DATA.md)). Third-party
+data: as listed in [`data/README.md`](data/README.md).

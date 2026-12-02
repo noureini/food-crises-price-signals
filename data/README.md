@@ -89,7 +89,8 @@ data since the retrieval date (2026-04-19).
 ## Licences
 
 The authors' own compilations and derived tables (`raw/data_set_for_price_prediction_with_ml_13082023.xlsx`,
-`interim/`, `derived/`, `reference/`) are released under CC BY 4.0, subject to the
+`interim/`, `derived/`, `reference/`) are released under CC BY 4.0
+([`LICENSE-DATA.md`](../LICENSE-DATA.md)), subject to the
 terms of the underlying sources listed above. Third-party files in `raw/` remain under
 their providers' licences.
 

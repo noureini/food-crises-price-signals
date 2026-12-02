@@ -23,4 +23,4 @@ validation data (`scripts/model/train_comparison_model.py`). Layout as
 They are evaluated by `scripts/analysis/32_comparison_model_scores.py`,
 `33_comparison_model_regressions.py` and `34_spatial_holdout.py` (run by
 `python reproduce.py`, stage `comparison`). To retrain one:
-`bash scripts/model/train_comparison_models.sh <folder>` (about a day on CPU).
+`bash scripts/model/train_comparison_models.sh <folder>`.

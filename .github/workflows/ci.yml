@@ -45,6 +45,14 @@ jobs:
 
 
 
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t food-crises-price-signals .
+      - run: docker run --rm food-crises-price-signals python reproduce.py --stage verify --help
+
   analysis:
     name: "Reproduction 1/3: data and analysis (steps 01-31)"
     if: github.event_name == 'workflow_dispatch' && inputs.reproduce

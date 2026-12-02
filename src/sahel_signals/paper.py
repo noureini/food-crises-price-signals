@@ -62,8 +62,8 @@ ANALYSIS_STEPS = [
 ]
 
 # Comparison density models (SI S22-S24).  They need the trained comparison
-# networks in models/comparison/ (shipped; retraining them takes about a day per
-# model on CPU: scripts/model/train_comparison_models.sh).
+# networks in models/comparison/ (shipped; to retrain them on CPU:
+# scripts/model/train_comparison_models.sh).
 COMPARISON_ENV = {"COMPARISON_MODELS_ROOT": "models/comparison"}
 COMPARISON_MODEL_DIR = "models/comparison"
 # One step per model; the steps are independent, so `reproduce.py --jobs N`
