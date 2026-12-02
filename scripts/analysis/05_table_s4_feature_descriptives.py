@@ -387,7 +387,7 @@ def main() -> int:
     out_lines.append(
         r"\textbf{Notes.}  Summary statistics for the thirty-three "
         r"features entering the mixture-density network, reported on "
-        r"the pooled panel spanning January 2003 to June 2025 and "
+        r"the pooled panel spanning April 2003 to June 2025 and "
         r"combining the training, validation, test, and extended "
         r"windows.  Each row corresponds to one feature as it enters "
         r"the model.  For continuous features, the Mean, Median, "

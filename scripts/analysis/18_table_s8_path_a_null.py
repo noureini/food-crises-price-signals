@@ -171,18 +171,19 @@ def main() -> None:
             rf"{h.split('(')[0].strip().lower()}, {s.lower()}, $h={k}$ "
             rf"(${b:+.3f}$, $p={p:.3f}$)"
             for h, s, k, b, p in sig_cells)
+        n_neg = sum(b < 0 for *_, b, _ in sig_cells)
+        n_mean = sum(s.lower().startswith("rcsi mean") for _, s, *_ in sig_cells)
+        sign_txt = ("all carry a negative sign, the \\emph{wrong} sign for a "
+                    "crisis indicator" if n_neg == n_sig else
+                    f"{n_neg} of them carry a negative sign")
         sig_txt = (
             rf"{n_cells - n_sig} of the {n_cells} estimated cells are "
             r"insignificant at the 5\% level under the wild-cluster "
             rf"bootstrap. The {n_sig} exception"
             rf"{'s are' if n_sig != 1 else ' is'} {items}"
-            r" --- isolated cells on the \emph{secondary} rCSI aggregations "
-            r"(the within-month best- and worst-day prevalences), carrying "
-            r"the \emph{wrong} sign for a crisis indicator, at no consistent "
-            r"horizon, and at a rate close to what 5\%-level testing over "
-            rf"{n_cells} cells produces by chance ($\approx{0.05*n_cells:.1f}$ "
-            r"expected). No coefficient on the primary rCSI mean is "
-            r"significant at any horizon under any threshold definition")
+            rf"; {sign_txt}, {n_mean} of them on the primary rCSI mean, "
+            rf"against $\approx{0.05*n_cells:.1f}$ significant cells expected "
+            rf"by chance from 5\%-level testing over {n_cells} cells")
 
     L += [r"\bottomrule", r"\end{tabular}", r"\vspace{0.5em}",
           r"\begin{minipage}{0.95\textwidth}", r"\scriptsize",
@@ -191,8 +192,7 @@ def main() -> None:
           r"a frozen training-period anchor, a 12-month rolling anchor, and the "
           r"categorical traffic-light encoding, across all three rCSI "
           r"aggregations and all four forecast horizons. " + sig_txt +
-          rf", and the within-$R^2$ never exceeds {max(0.01, r2_max):.2f} "
-          rf"(maximum {r2_max:.4f}). Because the rCSI prevalence is "
+          rf". The largest within-$R^2$ is {r2_max:.4f}. Because the rCSI prevalence is "
           r"admin1-representative (invariant within admin1), inference is "
           r"clustered at admin1 rather than admin2, matching every other rCSI "
           r"table in the paper; the analytical clustered SE is reported in "

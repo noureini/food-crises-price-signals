@@ -127,8 +127,8 @@ def table_s3_mdn_specification(cfg, tables) -> None:
         r"Algorithm & TPE (Optuna) & Bayesian \\",
         r"Trials & 100 & Winner: Trial 94 \\",
         r"Selection rule & NLL--MMD frontier & MMD on validation PITs as auxiliary \\",
-        r"Training split & 2003-01--2017-12 & \\",
-        r"Validation split & 2018-01--2019-12 & \\",
+        r"Training split & 2003-04--2017-01 & \\",
+        r"Validation split & 2017-02--2019-12 & \\",
         r"\bottomrule",
         r"\end{tabular}",
     ]
