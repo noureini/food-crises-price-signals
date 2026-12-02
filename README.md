@@ -14,7 +14,7 @@ uv sync --frozen
 uv run python reproduce.py --jobs 8    # --jobs N: N comparison models at once (1 core, ~1 GB each)
 ```
 
-Archived on Zenodo: DOI to be added on release. Licence: code MIT; author-built data
+Archived on Zenodo (cite the DOI of the Zenodo record). Licence: code MIT; author-built data
 CC BY 4.0; third-party data under their providers' licences (see
 [`data/README.md`](data/README.md)).
 
@@ -69,9 +69,15 @@ access; see [`scripts/acquire/README.md`](scripts/acquire/README.md)).
   `uv.lock` pins every package (TensorFlow 2.15.1, NumPy 1.26.4, pandas 2.2.3,
   statsmodels 0.14.6, linearmodels 7.0, …). A `Dockerfile` gives the same
   environment on any platform.
-* **Hardware.** CPU only; the paper's results are CPU results. About 5 GB of disk
-  for the environment and outputs.
-* **Operating systems.** Tested on Linux (Ubuntu, x86_64).
+* **Hardware.** CPU only; the paper's results are CPU results. 16 GB of RAM is
+  sufficient (each comparison-model step uses about 1 GB). About 3 GB of disk:
+  2.3 GB for the Python environment, the rest for the package and outputs.
+* **Operating systems.** Linux (x86_64). The full reproduction was run on
+  (i) a laptop: AMD Ryzen 5 6600H (6 cores, 12 threads), 15 GB RAM available to Linux,
+  Ubuntu 26.04 under WSL2 on Windows 11; and (ii) a clean GitHub Actions runner:
+  Ubuntu 24.04, 4 cores, 16 GB RAM. Every table is identical across the two
+  machines (`reference/` was produced on the first, the verification run on the
+  second). Unit tests also pass on Windows.
 * **Runtime.** See the table below; most of the time goes to the Monte Carlo
   evaluation of entropy and regime distance (200,000 draws per forecast).
 * **Randomness.** All seeds are fixed (model seed 42; Monte Carlo streams seeded by
@@ -80,12 +86,17 @@ access; see [`scripts/acquire/README.md`](scripts/acquire/README.md)).
   single-threaded BLAS, so results are identical across runs on the same platform and
   agree to the last printed digit across platforms.
 
-| Stage | Runtime |
+| Stage | Runtime (measured) |
 |---|---|
 | data | under 1 minute |
-| analysis (steps 01–31) | 1 h 42 min (laptop); 1 h 40 min (GitHub runner) |
-| comparison (steps 32–34) | to be completed |
+| analysis (steps 01–31) | 1 h 42 min (laptop); 1 h 24 min (GitHub runner) |
+| comparison (steps 32–34), one step at a time | about 5 h (sum of the 14 steps on the laptop; the longest step takes about 40 min) |
+| comparison, each step on its own GitHub runner (`.github/workflows/ci.yml`) | 1 h 01 min for the slowest runner, including steps 07 and 14 |
 | tables and verification | under 1 minute |
+
+The analysis steps run one after another (later steps read earlier outputs); the 14
+comparison steps are independent of each other; they read the outputs of analysis
+steps 07 and 14.
 
 ## Instructions
 

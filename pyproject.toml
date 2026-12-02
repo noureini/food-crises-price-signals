@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10,<3.11"
 license = { text = "MIT" }
 authors = [
-    { name = "Nouréini S. Sayouti", email = "nsayouti@poverty-action.org" },
+    { name = "Nouréini S. Sayouti", email = "noureini.sayouti@gmail.com" },
     { name = "Ange T. Kakpo" },
     { name = "Edouard Mensah" },
     { name = "Modhurima Dey Amin" },
