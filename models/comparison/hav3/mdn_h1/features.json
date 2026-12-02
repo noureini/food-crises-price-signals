@@ -1,0 +1,42 @@
+{
+  "features": [
+    "lag1_return_price",
+    "lag2_return_price",
+    "lag1_return_price_nearest_market_1",
+    "lag2_return_price_nearest_market_1",
+    "lag1_return_price_nearest_market_2",
+    "lag2_return_price_nearest_market_2",
+    "lag1_return_price_nearest_market_3",
+    "lag2_return_price_nearest_market_3",
+    "Country_Burkina",
+    "Country_Niger",
+    "lag1_Precipitation_diff",
+    "dist_to_capital_km",
+    "is_ramadan",
+    "is_lean",
+    "is_harvest",
+    "is_post_harvest",
+    "lag1_fao_cereal_index_return",
+    "lag1_oil_brent_return",
+    "lag1_cpi_mom_inflation",
+    "national_sorghum_return_lag1",
+    "national_sorghum_return_lag2",
+    "admin1_sorghum_return_lag1",
+    "admin1_sorghum_return_lag2",
+    "lag1_dlog1p_civilian_targeting_fatalities",
+    "lag2_dlog1p_civilian_targeting_fatalities",
+    "lag2_dlog1p_demonstration_events",
+    "lag1_chirps_rainfall_z",
+    "lag1_ndvi_anomaly_z_diff",
+    "lag1_fldas_soil_moisture_surface_z_diff",
+    "lag1_fldas_soil_moisture_rootzone_z_diff",
+    "previous_season_ndvi_anomaly_z_diff",
+    "slope_buffer_mean_deg",
+    "travel_time_to_city_min"
+  ],
+  "numeric_features": [
+    "lag1_Precipitation_diff",
+    "dist_to_capital_km",
+    "travel_time_to_city_min"
+  ]
+}

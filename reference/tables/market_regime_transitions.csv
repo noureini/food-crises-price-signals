@@ -1,0 +1,17 @@
+from_Q,to_Q,count,prob
+Equilibrium,Equilibrium,338,0.413709
+Equilibrium,RoutineVol,144,0.176255
+Equilibrium,NewEqui,261,0.319461
+Equilibrium,Alert,74,0.0905753
+RoutineVol,Equilibrium,148,0.297787
+RoutineVol,RoutineVol,177,0.356137
+RoutineVol,NewEqui,66,0.132797
+RoutineVol,Alert,106,0.21328
+NewEqui,Equilibrium,240,0.294479
+NewEqui,RoutineVol,60,0.0736196
+NewEqui,NewEqui,397,0.487117
+NewEqui,Alert,118,0.144785
+Alert,Equilibrium,90,0.17341
+Alert,RoutineVol,118,0.22736
+Alert,NewEqui,103,0.198459
+Alert,Alert,208,0.400771

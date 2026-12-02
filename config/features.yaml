@@ -1,0 +1,189 @@
+# Feature configuration: the 33 inputs of the Laplace mixture density
+# network (SI Section S6, Table S4).
+#
+# Forecast design.  The h=1 MDN is a one-step-ahead forecaster: every
+# input is measurable at the end of month t-1.  The 8 exogenous
+# features below therefore enter as one-month-lagged copies (lag1_*),
+# as the price lags do: Precipitation_diff, fao_cereal_index_return,
+# oil_brent_return, cpi_mom_inflation, chirps_rainfall_z,
+# ndvi_anomaly_z_diff, fldas_soil_moisture_{surface,rootzone}_z_diff.
+# The lag1_* columns are produced by lag_exogenous_features() in
+# src/sahel_signals/data/engineer_features.py; the contemporaneous
+# columns stay in the processed panel for diagnostics only.
+#
+# Design choices:
+#  (i)   Inputs: HAPI three-channel conflict (Martin-Shields & Stojetz
+#        2019 World Dev); CHIRPS/NDVI/FLDAS remote-sensing z-scores as
+#        supply-side signals (Brown et al. 2007); FAO cereal index,
+#        Brent and CPI for international transmission; national and
+#        admin1 sorghum lags for the substitution channel documented
+#        in Sahelian markets.
+#  (ii)  Architecture: a plain MDN (no AR anchor, no sigma floor, nnelu
+#        sigma activation).  The Laplace density's gradient on mu has
+#        constant magnitude (sign(y-mu)/b), so the scale cannot absorb
+#        the location error; cf. the Koenker & Bassett (1978)
+#        equivalence to conditional median regression.
+#  (iii) Mixture components are Laplace, not Gaussian, following the
+#        target-distribution diagnostic (Fig. S3): mean-excess
+#        curves are flat across thresholds for all three countries and
+#        pooled, indicating exponential tails (xi ~= 0), which is
+#        Laplace's double-exponential signature (Coles 2001, ch. 4).
+#
+# Target: millet log-return; baseline cereal.  Cross-cereal robustness
+# is available by swapping --target-cereal on engineer_features.
+target: return_price
+
+horizons:
+  - 1
+  - 3
+  - 6
+
+horizon_targets:
+  1: return_price
+  3: return_price_3m
+  6: return_price_6m
+
+# ─────────────────────────────────────────────────────────────────────
+# 1. Price dynamics
+# ─────────────────────────────────────────────────────────────────────
+# Own-market and three-nearest-neighbour log-return lags (2 lags each).
+# Contemporaneous neighbour returns are NOT included (look-ahead
+# leakage for a t-forecast made with F_{t-1} information).
+lag_price_features:
+  - lag1_return_price
+  - lag2_return_price
+  - lag1_return_price_nearest_market_1
+  - lag2_return_price_nearest_market_1
+  - lag1_return_price_nearest_market_2
+  - lag2_return_price_nearest_market_2
+  - lag1_return_price_nearest_market_3
+  - lag2_return_price_nearest_market_3
+
+contemporaneous_price_features: []
+
+# ─────────────────────────────────────────────────────────────────────
+# 2. Market characteristics
+# ─────────────────────────────────────────────────────────────────────
+# Country fixed effects (Mali = reference) + one-month-lagged monthly
+# precipitation first-difference.  Temperature_diff is NOT used —
+# redundant with the NDVI anomaly z-score and the FLDAS soil moisture
+# variables from the GEE block below.
+#
+# Precipitation_diff (Precip - previous month's Precip) enters with a
+# one-month lag: month-t weather would be look-ahead at the forecast
+# issue time (end of t-1).  The same rule applies to macro_features and
+# gee_features below.
+market_characteristics:
+  - Country_Burkina
+  - Country_Niger
+  - lag1_Precipitation_diff
+
+# MinMax-scaled subset (train SD > 2 -> needs scaling).  Everything
+# else passes through to the network unscaled.
+numeric_features:
+  - lag1_Precipitation_diff
+  - dist_to_capital_km
+  - travel_time_to_city_min
+
+# ─────────────────────────────────────────────────────────────────────
+# 3. Calendar seasonality
+# ─────────────────────────────────────────────────────────────────────
+# Sahelian agro-calendar phases; planting = reference category.
+calendar_features:
+  - is_ramadan
+  - is_lean
+  - is_harvest
+  - is_post_harvest
+
+# ─────────────────────────────────────────────────────────────────────
+# 4. Static market attributes (point-based)
+# ─────────────────────────────────────────────────────────────────────
+static_gis_features:
+  - dist_to_capital_km
+
+# ─────────────────────────────────────────────────────────────────────
+# 5. Macro / international price signals  (ONE-MONTH LAGGED)
+# ─────────────────────────────────────────────────────────────────────
+# One-month-lagged versions of:
+#   * FAO cereal index log-return  (international transmission)
+#   * Brent oil log-return         (transport-cost proxy)
+#   * FAOSTAT monthly CPI inflation (domestic price-level control)
+# Using month-t values would be look-ahead for a t-forecast issued
+# at end of t-1; the lag1_* copies are created by
+# lag_exogenous_features() in src/data/engineer_features.py.
+macro_features:
+  - lag1_fao_cereal_index_return
+  - lag1_oil_brent_return
+  - lag1_cpi_mom_inflation
+
+# ─────────────────────────────────────────────────────────────────────
+# 6. Substitute-cereal price signals (2 lags each)
+# ─────────────────────────────────────────────────────────────────────
+# Sorghum is the near-perfect economic substitute for millet in rural
+# Sahel (same preparation, overlapping production zones).  At train
+# time, own-cereal (millet) rows are dropped to avoid target leakage.
+national_substitute_features:
+  - national_sorghum_return_lag1
+  - national_sorghum_return_lag2
+
+admin1_substitute_features:
+  - admin1_sorghum_return_lag1
+  - admin1_sorghum_return_lag2
+
+# ─────────────────────────────────────────────────────────────────────
+# 7. Conflict (HAPI three-channel, first-differences of log1p)
+# ─────────────────────────────────────────────────────────────────────
+# Martin-Shields & Stojetz 2019 World Dev three-channel decomposition
+# of conflict-price channels: political violence, civilian targeting,
+# demonstrations.  First-differences of log1p remove the upward trend
+# and isolate month-over-month shocks (Brück et al. 2019 JPR; Koren
+# et al. 2020 PNAS).
+conflict_features:
+  - lag1_dlog1p_civilian_targeting_fatalities
+  - lag2_dlog1p_civilian_targeting_fatalities
+  - lag2_dlog1p_demonstration_events
+
+# ─────────────────────────────────────────────────────────────────────
+# 8. Earth-observation supply-side signals  (ONE-MONTH LAGGED)
+# ─────────────────────────────────────────────────────────────────────
+# One-month-lagged CHIRPS rainfall z-score, MODIS NDVI anomaly
+# (first-differenced), FLDAS soil moisture (surface + rootzone,
+# first-differenced), plus the already-lagged previous-season
+# cumulative NDVI anomaly (first-differenced).  FLDAS replaces SMAP
+# for full 1982+ coverage.  First-differencing the four z-score
+# level features makes them regime-shift-robust (Box-Jenkins;
+# Hamilton 1994) so the 2020-22 test window does not see out-of-
+# distribution level shifts of +0.3 to +1.2 SD.  The lag1_* copies
+# are created by lag_exogenous_features() in
+# src/data/engineer_features.py.
+gee_features:
+  - lag1_chirps_rainfall_z
+  - lag1_ndvi_anomaly_z_diff
+  - lag1_fldas_soil_moisture_surface_z_diff
+  - lag1_fldas_soil_moisture_rootzone_z_diff
+  - previous_season_ndvi_anomaly_z_diff
+
+# ─────────────────────────────────────────────────────────────────────
+# 9. Static buffer-averaged market attributes (GEE, 50 km catchment)
+# ─────────────────────────────────────────────────────────────────────
+# Cropland-weighted aggregates over a 50 km buffer around each market.
+# A market is an exchange place, so the supply side lives in the
+# surrounding catchment, not at the point itself.
+gee_static_buffer_features:
+  - slope_buffer_mean_deg
+  - travel_time_to_city_min
+
+# ─────────────────────────────────────────────────────────────────────
+# Train / validation / test split and panel scope
+# ─────────────────────────────────────────────────────────────────────
+split:
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+
+countries:
+  - Burkina
+  - Mali
+  - Niger
+
+reference_country: Mali

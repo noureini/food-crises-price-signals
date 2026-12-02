@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{PIT calibration tests per country and model under panel-native null distributions.  Primary non-parametric: stationary block bootstrap (Politis \& Romano 1994) on the within-market rank-uniforms, preserving observed serial and cross-sectional dependence without a parametric copula.  Secondary parametric: Gaussian-copula null preserving observed cross-market correlation (anti-conservative when true dependence is heavier-tailed than Gaussian).  Reference: independence null (strongly anti-conservative when markets are correlated; see density_benchmark_table2b.csv).  KS and Anderson-Darling are aggregated across markets via the Liptak-Stouffer method.  Kn\"uppel tests the first four moments of $\mathrm{PIT}-0.5$ against those of $\mathrm{Uniform}(-0.5, 0.5)$ with a Newey-West HAC covariance.  Sample: TEST split.}
+\label{tab:density_layerP}
+\begin{tabular}{l l r r r r r r r r}
+\toprule
+Country & Model & $n$ & markets & Mean-ECDF stat & $p^{\rm boot}$ & $p^{\rm copula}$ & $p^{\rm indep}$ & KS (Stouffer) & Kn\"upp. \\
+\midrule
+Burkina & MDN & 713 & 13 & $0.040$ & $0.506$ & $0.432$ & $0.156$ & $0.414$ & $0.016$ \\
+Mali & MDN & 1027 & 19 & $0.080$ & $0.178$ & $0.082$ & $0.002$ & $0.004$ & $0.000$ \\
+Niger & MDN & 1289 & 25 & $0.070$ & $0.034$ & $0.032$ & $0.002$ & $0.042$ & $0.000$ \\
+All & MDN & 3029 & 57 & $0.035$ & $0.352$ & $0.162$ & $0.002$ & $0.003$ & $0.000$ \\
+Burkina & ARIMAX-homo & 713 & 13 & $0.172$ & $0.002$ & $0.002$ & $0.002$ & $0.000$ & $0.000$ \\
+Mali & ARIMAX-homo & 1027 & 19 & $0.177$ & $0.006$ & $0.002$ & $0.002$ & $0.000$ & $0.000$ \\
+Niger & ARIMAX-homo & 1289 & 25 & $0.139$ & $0.002$ & $0.002$ & $0.002$ & $0.000$ & $0.000$ \\
+All & ARIMAX-homo & 3029 & 57 & $0.154$ & $0.002$ & $0.002$ & $0.002$ & $0.000$ & $0.000$ \\
+Burkina & ARIMAX-hetero & 713 & 13 & $0.156$ & $0.002$ & $0.002$ & $0.002$ & $0.000$ & $0.000$ \\
+Mali & ARIMAX-hetero & 1027 & 19 & $0.120$ & $0.046$ & $0.008$ & $0.002$ & $0.000$ & $0.000$ \\
+Niger & ARIMAX-hetero & 1289 & 25 & $0.139$ & $0.002$ & $0.002$ & $0.002$ & $0.000$ & $0.000$ \\
+All & ARIMAX-hetero & 3029 & 57 & $0.132$ & $0.002$ & $0.002$ & $0.002$ & $0.000$ & $0.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}

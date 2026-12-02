@@ -1,0 +1,35 @@
+\begin{table}[!ht]
+\centering
+\caption*{\textbf{Table S12.}\ \textit{The density step is necessary: rolling statistics cannot replicate the density signals.} \\[0.5em]\footnotesize Dependent variable: $\mathrm{logit}(\mathrm{rCSI}^{\,\mathrm{mean}}_{a,t})$ ($h=1$). Left: five trailing 12-month rolling statistics of returns (shift-1, $\mathcal{F}_{t-1}$-measurable). Right: the four density-derived signals. \textbf{Identical sample}, admin2 $+$ month FE, admin1-clustered SEs ($27$ clusters) with wild-cluster bootstrap. Both are aggregated market$\to$admin2 by mean.}
+\vspace{0.6em}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l c @{\hskip 2em} l c}
+\toprule
+\multicolumn{2}{c}{\textbf{Rolling statistics}} & \multicolumn{2}{c}{\textbf{Density signals}} \\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}
+Predictor & $\hat\beta$ & Predictor & $\hat\beta$ \\
+\midrule
+Rolling mean $\mu_{12}$ & $+1.768$ & $\mathcal{U}^{(a)}$ (upside) & $-2.108$ \\
+ & {\scriptsize(1.420)} &  & {\scriptsize(2.174)} \\
+Rolling std $\sigma_{12}$ & $+0.067$ & $H^{(a)}$ (entropy) & $+0.251$\pstar{*} \\
+ & {\scriptsize(1.271)} &  & {\scriptsize(0.112)} \\
+Rolling skewness & $+0.025$ & $\mathcal{D}^{(a)}$ (regime dist.) & $+0.160$ \\
+ & {\scriptsize(0.024)} &  & {\scriptsize(0.102)} \\
+Rolling kurtosis & $-0.002$ & $\kappa^{(a)}$ (crisis tilt) & $+0.190$ \\
+ & {\scriptsize(0.007)} &  & {\scriptsize(0.221)} \\
+Rolling 95th pct. & $-0.014$ &  &  \\
+ & {\scriptsize(0.978)} &  &  \\
+\midrule
+$R^2_{\mathrm{within}}$ & 0.013 & $R^2_{\mathrm{within}}$ & 0.026 \\
+Joint Wald & 20.6\pstar{***} & Joint Wald & 20.1\pstar{***} \\
+$n$ / clusters & 1258 / 27 & $n$ / clusters & 1258 / 27 \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+\begin{minipage}{0.9\textwidth}
+\scriptsize
+\textit{Notes.} Both specifications use the same two-way fixed effects, the same admin1 clustering, and the \textbf{identical} sample. The density signals explain $2.1\times$ more within-region variance in rCSI than the five rolling statistics, with one fewer predictor, and \textbf{every individual rolling statistic is null} (wild-cluster bootstrap) while the density channels are jointly significant. The trailing standard deviation $\sigma_{12}$ -- the rolling analogue of the predictive entropy $H$ -- is statistically null, whereas $H$ is significant: households respond to the forward-looking conditional density, not the realised backward-looking distribution. Significance from wild-cluster bootstrap over admin1 clusters. \pstar{*}$p<0.05$; \pstar{**}$p<0.01$; \pstar{***}$p<0.001$.
+\end{minipage}
+\label{tab:rolling_vs_density}
+\end{table}

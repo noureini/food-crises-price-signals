@@ -1,0 +1,39 @@
+\begin{tabular}{@{}p{0.32\linewidth} p{0.20\linewidth} p{0.42\linewidth}@{}}
+\toprule
+\textbf{Component} & \textbf{Value} & \textbf{Notes} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Architecture}} \\
+Input dimension & 33 & Feature vector $\mathbf{x}_{m,t-1}$ (Table~\ref{tab:descstats33}) \\
+Hidden layers & 2 & Fully connected, identical width \\
+Neurons per layer & 768 & \\
+Hidden activation & ReLU & \\
+Dropout rate & 0.300 & Between each hidden layer \\
+Mixture kernel & Laplace & Selected on mean-excess diagnostic \\
+Components ($K$) & 4 & \\
+Output dimension & $3K = 12$ & $(\alpha_k, \mu_k, b_k)_{k=1}^{K}$ \\
+$\alpha$-head activation & Softmax & Weights sum to one \\
+$\mu$-head activation & Identity & Component locations \\
+$b$-head activation & $1+\mathrm{ELU}(\cdot)$ & Strictly positive scales \\
+$L_2$ penalty, trunk & $1.16e-05$ &  Hidden Dense kernels \\
+$L_2$ penalty, $\mu/b$ heads & $7.92e-05$ & $\alpha$-head unregularised \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Training objective}} \\
+Loss & QRT-recalibrated NLL & NLL $+$ logistic-KDE PIT penalty \\
+KDE bandwidth $b_{\mathrm{kde}}$ & 0.201 & Smoothed empirical CDF on batch PITs \\
+PIT reflection & Yes & At $u=0$ and $u=1$ \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Optimisation}} \\
+Optimiser & Adam & \\
+Learning rate & $1.28e-04$ & \\
+Batch size & 32 & Shuffle off (panel-aware) \\
+HPO epochs (max) & 150 & EarlyStopping patience 15 \\
+Final retrain & up to 600 epochs & Halt at HPO winner's train NLL \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Hyperparameter optimisation}} \\
+Algorithm & TPE (Optuna) & Bayesian \\
+Trials & 100 & Winner: Trial 94 \\
+Selection rule & NLL--MMD frontier & MMD on validation PITs as auxiliary \\
+Training split & 2003-01--2017-12 & \\
+Validation split & 2018-01--2019-12 & \\
+\bottomrule
+\end{tabular}

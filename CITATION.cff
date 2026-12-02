@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article below and this replication package."
+title: "Replication package for: Predicting Food Crises Using Price Signals: A Machine Learning Application in the Sahel Region of West Africa"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/noureini/food-crises-price-signals"
+authors:
+  - family-names: Sayouti
+    given-names: Nouréini S.
+    affiliation: "Applied Research Methods Group, Innovations for Poverty Action"
+  - family-names: Kakpo
+    given-names: Ange T.
+    affiliation: "School of Business, Government and Economics, Seattle Pacific University"
+  - family-names: Mensah
+    given-names: Edouard
+    affiliation: "Department of Agricultural Economics, Sociology, and Education, The Pennsylvania State University"
+  - family-names: Dey Amin
+    given-names: Modhurima
+    affiliation: "Department of Agricultural and Applied Economics, Texas Tech University"
+keywords:
+  - food crisis
+  - price signals
+  - density forecasting
+  - mixture density network
+  - Sahel
+  - early warning systems
+preferred-citation:
+  type: article
+  title: "Predicting Food Crises Using Price Signals: A Machine Learning Application in the Sahel Region of West Africa"
+  authors:
+    - family-names: Sayouti
+      given-names: Nouréini S.
+    - family-names: Kakpo
+      given-names: Ange T.
+    - family-names: Mensah
+      given-names: Edouard
+    - family-names: Dey Amin
+      given-names: Modhurima
+  journal: "Proceedings of the National Academy of Sciences"
+  year: 2026

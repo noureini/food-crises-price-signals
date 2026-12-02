@@ -1,0 +1,58 @@
+Country,market,admin1,admin2,source,note
+Burkina,Banfora,CASCADES,COMOÉ,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Bousse,PLATEAU-CENTRAL,KOURWÉOGO,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Diebougou,SUD-OUEST,BOUGOURIBA,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Djibo,SAHEL,SOUM,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Dori,SAHEL,SÉNO,WFP raw (wfp_updated),"Disputed. Processed panel: Yagha; WFP raw: Séno. Dori is the chef-lieu (capital) of Séno province, Sahel region; Yagha's capital is Sebba. Séno adopted. Same region (Sahel)."
+Burkina,Fada N'Gourma,EST,GOURMA,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Gorom Gorom,SAHEL,OUDALAN,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Gourcy,NORD,ZONDOMA,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Kongoussi,CENTRE-NORD,BAM,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Koudougou,CENTRE-OUEST,BOULKIEMDÉ,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Ouagadougou (Sankaryare),CENTRE,KADIOGO,processed panel (WFP raw spelling mismatch),"Disputed. Processed panel: Kadiogo; WFP raw spells the market 'Ouagadougo' so script 14 dropped it. Ouagadougou is the capital of Kadiogo province, Centre region. Kadiogo kept. Same region (Centre)."
+Burkina,Tenkodogo,CENTRE-EST,BOULGOU,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Burkina,Tougan,BOUCLE DU MOUHOUN,SOUROU,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Badalabougou,Bamako,Bamako,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Dibida,Bamako,Bamako,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Fadjiguila,Bamako,Bamako,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Faladié,Bamako,Bamako,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Gao,Gao,Gao,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Kayes Centre,Kayes,Kayes,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Koulikoro Ba,Koulikoro,Koulikoro,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Koulikoro Gare,Koulikoro,Koulikoro,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Medine,Bamako,Bamako,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Mopti Digue,Mopti,Mopti,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Mopti Guangal,Mopti,Mopti,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Niamakoro,Bamako,Bamako,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Niarela,Bamako,Bamako,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Ouolofobougou,Bamako,Bamako,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Sikasso Centre,Sikasso,Sikasso,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Sikasso Médine,Sikasso,Sikasso,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Ségou Centre,Segou,Segou,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Ségou Château,Segou,Segou,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Mali,Tombouctou,Tombouctou,Tombouctou,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Agadez Commune,Agadez,Tchighozerine,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Arlit,Agadez,Arlit,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Balayara,Tillaberi,Tagazar,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Dan Issa,Maradi,Madarounfa,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Diffa Commune,Diffa,Diffa,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Dogondoutchi,Dosso,Doutchi,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Dungass,Zinder,Dungass,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Filingue,Tillaberi,Filingue,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Gaya,Dosso,Gaya,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Goure,Zinder,Goure,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Harobanda,Niamey,Niamey,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Katako,Niamey,Niamey,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Kirtachi,Tillaberi,Kollo,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Koundoumaoua,Zinder,Takieta,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Loga,Dosso,Loga,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Maradi Commune,Maradi,Madarounfa,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Matameye,Zinder,Kantché,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Nguigmi,Diffa,N'guigmi,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Sabon Machi,Maradi,Dakoro,WFP raw (wfp_updated),Disputed. Processed panel: Guidan Roumji; WFP raw: Dakoro. Sabon Machi is a rural commune of Dakoro department (Maradi). Dakoro adopted. Same region (Maradi).
+Niger,Tahoua Commune,Tahoua,Tahoua,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Tchintabaraden,Tahoua,Tchintabara,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Tessaoua,Maradi,Tessaoua,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Tillaberi Commune,Tillaberi,Tillaberi,WFP raw (wfp_updated),Processed panel and WFP raw agree.
+Niger,Tounfafi,Tahoua,Madaoua,WFP raw (wfp_updated),Disputed. Processed panel: Tahoua; WFP raw: Madaoua. Tounfafi is a rural commune of Madaoua department (Tahoua). Madaoua adopted. Same region (Tahoua).
+Niger,Zinder Commune,Zinder,Mirriah,WFP raw (wfp_updated),Processed panel and WFP raw agree.

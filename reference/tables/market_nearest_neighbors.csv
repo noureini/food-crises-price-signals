@@ -1,0 +1,172 @@
+src_market,src_country,nn_rank,dst_market,dst_country,distance_km,same_country,match_share
+Banfora,Burkina,1,Sikasso Centre,Mali,124.247,False,1.000
+Banfora,Burkina,2,Sikasso Médine,Mali,124.247,False,0.800
+Banfora,Burkina,3,Diebougou,Burkina,169.754,True,0.800
+Bousse,Burkina,1,Ouagadougou (Sankaryare),Burkina,50.951,True,1.000
+Bousse,Burkina,2,Koudougou,Burkina,68.832,True,1.000
+Bousse,Burkina,3,Gourcy,Burkina,79.123,True,1.000
+Diebougou,Burkina,1,Banfora,Burkina,169.754,True,1.000
+Diebougou,Burkina,2,Koudougou,Burkina,172.104,True,1.000
+Diebougou,Burkina,3,Tougan,Burkina,234.981,True,1.000
+Djibo,Burkina,1,Kongoussi,Burkina,86.799,True,0.950
+Djibo,Burkina,2,Gourcy,Burkina,126.916,True,0.850
+Djibo,Burkina,3,Gorom Gorom,Burkina,154.778,True,0.850
+Dori,Burkina,1,Gorom Gorom,Burkina,138.208,True,1.000
+Dori,Burkina,2,Fada N'Gourma,Burkina,144.578,True,0.950
+Dori,Burkina,3,Tillaberi Commune,Niger,148.061,False,0.850
+Fada N'Gourma,Burkina,1,Tenkodogo,Burkina,85.144,True,1.000
+Fada N'Gourma,Burkina,2,Dori,Burkina,144.578,True,1.000
+Fada N'Gourma,Burkina,3,Ouagadougou (Sankaryare),Burkina,208.315,True,1.000
+Gorom Gorom,Burkina,1,Dori,Burkina,138.208,True,1.000
+Gorom Gorom,Burkina,2,Djibo,Burkina,154.778,True,1.000
+Gorom Gorom,Burkina,3,Tillaberi Commune,Niger,183.713,False,0.900
+Gourcy,Burkina,1,Tougan,Burkina,78.388,True,1.000
+Gourcy,Burkina,2,Bousse,Burkina,79.123,True,1.000
+Gourcy,Burkina,3,Kongoussi,Burkina,90.163,True,0.944
+Kongoussi,Burkina,1,Bousse,Burkina,83.503,True,0.895
+Kongoussi,Burkina,2,Djibo,Burkina,86.799,True,0.895
+Kongoussi,Burkina,3,Gourcy,Burkina,90.163,True,0.895
+Koudougou,Burkina,1,Bousse,Burkina,68.832,True,0.900
+Koudougou,Burkina,2,Ouagadougou (Sankaryare),Burkina,91.364,True,0.900
+Koudougou,Burkina,3,Gourcy,Burkina,106.501,True,0.900
+Ouagadougou (Sankaryare),Burkina,1,Bousse,Burkina,50.951,True,0.900
+Ouagadougou (Sankaryare),Burkina,2,Koudougou,Burkina,91.364,True,0.900
+Ouagadougou (Sankaryare),Burkina,3,Kongoussi,Burkina,106.884,True,0.850
+Tenkodogo,Burkina,1,Fada N'Gourma,Burkina,85.144,True,0.950
+Tenkodogo,Burkina,2,Ouagadougou (Sankaryare),Burkina,142.302,True,0.950
+Tenkodogo,Burkina,3,Bousse,Burkina,192.257,True,0.850
+Tougan,Burkina,1,Gourcy,Burkina,78.388,True,0.900
+Tougan,Burkina,2,Koudougou,Burkina,119.067,True,0.900
+Tougan,Burkina,3,Bousse,Burkina,135.582,True,0.900
+Badalabougou,Mali,1,Dibida,Mali,3.428,True,1.000
+Badalabougou,Mali,2,Fadjiguila,Mali,3.428,True,0.938
+Badalabougou,Mali,3,Medine,Mali,3.428,True,0.964
+Dibida,Mali,1,Fadjiguila,Mali,0.000,True,0.938
+Dibida,Mali,2,Medine,Mali,0.000,True,0.964
+Dibida,Mali,3,Niarela,Mali,0.000,True,0.979
+Fadjiguila,Mali,1,Medine,Mali,0.000,True,0.550
+Fadjiguila,Mali,2,Medine,Mali,0.000,True,1.000
+Fadjiguila,Mali,3,Niarela,Mali,0.000,True,1.000
+Faladié,Mali,1,Niamakoro,Mali,1.252,True,1.000
+Faladié,Mali,2,Badalabougou,Mali,5.921,True,1.000
+Faladié,Mali,3,Dibida,Mali,9.316,True,1.000
+Gao,Mali,1,Gorom Gorom,Burkina,204.441,False,1.000
+Gao,Mali,2,Tillaberi Commune,Niger,279.797,False,0.889
+Gao,Mali,3,Djibo,Burkina,295.144,False,0.889
+Kayes Centre,Mali,1,Ouolofobougou,Mali,419.709,True,1.000
+Kayes Centre,Mali,2,Dibida,Mali,421.296,True,1.000
+Kayes Centre,Mali,3,Fadjiguila,Mali,421.296,True,0.938
+Koulikoro Ba,Mali,1,Koulikoro Gare,Mali,0.000,True,0.800
+Koulikoro Ba,Mali,2,Faladié,Mali,55.377,True,0.800
+Koulikoro Ba,Mali,3,Badalabougou,Mali,55.999,True,0.800
+Koulikoro Gare,Mali,1,Koulikoro Ba,Mali,0.000,True,0.276
+Koulikoro Gare,Mali,2,Faladié,Mali,55.377,True,1.000
+Koulikoro Gare,Mali,3,Badalabougou,Mali,55.999,True,1.000
+Medine,Mali,1,Fadjiguila,Mali,0.000,True,0.938
+Medine,Mali,2,Ouolofobougou,Mali,1.808,True,0.542
+Medine,Mali,3,Niarela,Mali,0.000,True,0.979
+Mopti Digue,Mali,1,Mopti Guangal,Mali,0.000,True,0.800
+Mopti Digue,Mali,2,Tougan,Burkina,198.823,False,0.800
+Mopti Digue,Mali,3,Gourcy,Burkina,243.924,False,0.800
+Mopti Guangal,Mali,1,Mopti Digue,Mali,0.000,True,0.057
+Mopti Guangal,Mali,2,Tougan,Burkina,198.823,False,1.000
+Mopti Guangal,Mali,3,Gourcy,Burkina,243.924,False,1.000
+Niamakoro,Mali,1,Faladié,Mali,1.252,True,1.000
+Niamakoro,Mali,2,Badalabougou,Mali,5.397,True,1.000
+Niamakoro,Mali,3,Dibida,Mali,8.823,True,1.000
+Niarela,Mali,1,Fadjiguila,Mali,0.000,True,0.750
+Niarela,Mali,2,Medine,Mali,0.000,True,0.771
+Niarela,Mali,3,Medine,Mali,0.000,True,0.383
+Ouolofobougou,Mali,1,Dibida,Mali,1.808,True,1.000
+Ouolofobougou,Mali,2,Fadjiguila,Mali,1.808,True,0.938
+Ouolofobougou,Mali,3,Medine,Mali,1.808,True,0.964
+Sikasso Centre,Mali,1,Sikasso Médine,Mali,0.000,True,0.800
+Sikasso Centre,Mali,2,Banfora,Burkina,124.247,False,0.800
+Sikasso Centre,Mali,3,Ségou Château,Mali,242.883,True,0.800
+Sikasso Médine,Mali,1,Sikasso Centre,Mali,0.000,True,1.000
+Sikasso Médine,Mali,2,Banfora,Burkina,124.247,False,1.000
+Sikasso Médine,Mali,3,Ségou Château,Mali,242.883,True,1.000
+Ségou Centre,Mali,1,Ségou Château,Mali,5.763,True,0.800
+Ségou Centre,Mali,2,Koulikoro Ba,Mali,151.870,True,0.800
+Ségou Centre,Mali,3,Koulikoro Gare,Mali,151.870,True,0.800
+Ségou Château,Mali,1,Ségou Centre,Mali,5.763,True,1.000
+Ségou Château,Mali,2,Koulikoro Ba,Mali,156.045,True,1.000
+Ségou Château,Mali,3,Koulikoro Gare,Mali,156.045,True,1.000
+Tombouctou,Mali,1,Mopti Digue,Mali,283.746,True,1.000
+Tombouctou,Mali,2,Mopti Guangal,Mali,283.746,True,0.824
+Tombouctou,Mali,3,Gao,Mali,320.473,True,0.824
+Agadez Commune,Niger,1,Arlit,Niger,206.321,True,0.778
+Agadez Commune,Niger,2,Tchintabaraden,Niger,262.694,True,0.667
+Agadez Commune,Niger,3,Tounfafi,Niger,344.194,True,0.611
+Arlit,Niger,1,Agadez Commune,Niger,206.321,True,0.875
+Arlit,Niger,2,Tchintabaraden,Niger,357.903,True,0.750
+Arlit,Niger,3,Tounfafi,Niger,461.376,True,0.688
+Balayara,Niger,1,Loga,Niger,36.026,True,0.733
+Balayara,Niger,2,Filingue,Niger,74.424,True,0.600
+Balayara,Niger,3,Harobanda,Niger,95.054,True,0.667
+Dan Issa,Niger,1,Maradi Commune,Niger,36.895,True,0.706
+Dan Issa,Niger,2,Sabon Machi,Niger,80.222,True,0.529
+Dan Issa,Niger,3,Tessaoua,Niger,100.020,True,0.471
+Diffa Commune,Niger,1,Nguigmi,Niger,116.965,True,0.842
+Diffa Commune,Niger,2,Goure,Niger,263.637,True,0.689
+Diffa Commune,Niger,3,Dungass,Niger,354.914,True,0.579
+Dogondoutchi,Niger,1,Loga,Niger,85.739,True,0.812
+Dogondoutchi,Niger,2,Filingue,Niger,110.372,True,0.562
+Dogondoutchi,Niger,3,Balayara,Niger,117.389,True,0.562
+Dungass,Niger,1,Zinder Commune,Niger,92.040,True,0.833
+Dungass,Niger,2,Matameye,Niger,102.248,True,0.727
+Dungass,Niger,3,Koundoumaoua,Niger,125.771,True,0.667
+Filingue,Niger,1,Balayara,Niger,74.424,True,0.867
+Filingue,Niger,2,Loga,Niger,82.626,True,0.600
+Filingue,Niger,3,Dogondoutchi,Niger,110.372,True,0.467
+Gaya,Niger,1,Kirtachi,Niger,146.153,True,0.181
+Gaya,Niger,2,Kirtachi,Niger,146.153,True,0.706
+Gaya,Niger,3,Loga,Niger,193.628,True,0.475
+Goure,Niger,1,Zinder Commune,Niger,140.611,True,0.750
+Goure,Niger,2,Dungass,Niger,143.361,True,0.693
+Goure,Niger,3,Matameye,Niger,203.731,True,0.573
+Harobanda,Niger,1,Katako,Niger,0.000,True,0.850
+Harobanda,Niger,2,Kirtachi,Niger,89.396,True,0.750
+Harobanda,Niger,3,Balayara,Niger,95.054,True,0.550
+Katako,Niger,1,Kirtachi,Niger,89.396,True,0.025
+Katako,Niger,2,Kirtachi,Niger,89.396,True,0.882
+Katako,Niger,3,Balayara,Niger,95.054,True,0.647
+Kirtachi,Niger,1,Harobanda,Niger,89.396,True,0.227
+Kirtachi,Niger,2,Harobanda,Niger,89.396,True,0.778
+Kirtachi,Niger,3,Katako,Niger,89.396,True,0.616
+Koundoumaoua,Niger,1,Matameye,Niger,29.617,True,0.895
+Koundoumaoua,Niger,2,Tessaoua,Niger,41.553,True,0.737
+Koundoumaoua,Niger,3,Zinder Commune,Niger,68.872,True,0.579
+Loga,Niger,1,Balayara,Niger,36.026,True,0.688
+Loga,Niger,2,Filingue,Niger,82.626,True,0.375
+Loga,Niger,3,Dogondoutchi,Niger,85.739,True,0.500
+Maradi Commune,Niger,1,Dan Issa,Niger,36.895,True,0.800
+Maradi Commune,Niger,2,Sabon Machi,Niger,43.560,True,0.600
+Maradi Commune,Niger,3,Tessaoua,Niger,99.895,True,0.550
+Matameye,Niger,1,Koundoumaoua,Niger,29.617,True,0.944
+Matameye,Niger,2,Tessaoua,Niger,64.476,True,0.778
+Matameye,Niger,3,Zinder Commune,Niger,69.507,True,0.611
+Nguigmi,Niger,1,Diffa Commune,Niger,116.965,True,1.000
+Nguigmi,Niger,2,Goure,Niger,307.558,True,0.812
+Nguigmi,Niger,3,Dungass,Niger,427.794,True,0.688
+Sabon Machi,Niger,1,Maradi Commune,Niger,43.560,True,0.706
+Sabon Machi,Niger,2,Dan Issa,Niger,80.222,True,0.534
+Sabon Machi,Niger,3,Tessaoua,Niger,110.150,True,0.485
+Tahoua Commune,Niger,1,Tounfafi,Niger,28.972,True,0.824
+Tahoua Commune,Niger,2,Tchintabaraden,Niger,125.639,True,0.765
+Tahoua Commune,Niger,3,Dogondoutchi,Niger,192.801,True,0.588
+Tchintabaraden,Niger,1,Tounfafi,Niger,104.987,True,0.812
+Tchintabaraden,Niger,2,Tahoua Commune,Niger,125.639,True,0.812
+Tchintabaraden,Niger,3,Sabon Machi,Niger,258.216,True,0.688
+Tessaoua,Niger,1,Koundoumaoua,Niger,41.553,True,0.941
+Tessaoua,Niger,2,Matameye,Niger,64.476,True,0.824
+Tessaoua,Niger,3,Dan Issa,Niger,100.020,True,0.706
+Tillaberi Commune,Niger,1,Harobanda,Niger,105.378,True,1.000
+Tillaberi Commune,Niger,2,Katako,Niger,105.378,True,0.833
+Tillaberi Commune,Niger,3,Dori,Burkina,148.061,False,0.833
+Tounfafi,Niger,1,Tahoua Commune,Niger,28.972,True,0.875
+Tounfafi,Niger,2,Tchintabaraden,Niger,104.987,True,0.812
+Tounfafi,Niger,3,Sabon Machi,Niger,200.442,True,0.688
+Zinder Commune,Niger,1,Koundoumaoua,Niger,68.872,True,0.938
+Zinder Commune,Niger,2,Matameye,Niger,69.507,True,0.812
+Zinder Commune,Niger,3,Dungass,Niger,92.040,True,0.750

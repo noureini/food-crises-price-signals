@@ -1,0 +1,88 @@
+seed: 42
+
+mdn:
+  # Number of Optuna (TPE, seeded) trials in the hyperparameter search
+  # (paper: 100).  Only used by `scripts/model/train_mdn.py` without
+  # --skip-hpo.
+  n_trials: 100
+  # The search space and training settings are defined in
+  # src/sahel_signals/models/mdn.py (train / objective) and documented in
+  # SI Table S3:
+  #   n_hidden 1-4, neurons 64-768 (step 64), dropout 0-0.3, K 2-4,
+  #   l2 trunk 1e-5-1e-2 (log), l2 heads 1e-5-1e-1 (log),
+  #   learning rate 1e-5-5e-4 (log), KDE bandwidth 0.2-0.5,
+  #   batch size {32, 64, 128};
+  #   HPO: up to 150 epochs, early stopping patience 15, median pruner;
+  #   final refit on train + validation, up to 600 epochs, stopped when the
+  #   training NLL reaches the HPO winner's training NLL.
+
+exceedance:
+  bootstrap_n_samples: 1000
+  bootstrap_block_length: 12
+  quantile: 0.95
+  # ──────────────────────────────────────────────────────────────────
+  # Operational policy choices — evidence-based, not defaulted.
+  # ──────────────────────────────────────────────────────────────────
+  #
+  # cost_loss_ratio r* = C / L  (Murphy 1985)
+  #   Acts as the canonical monthly alert threshold p* = r*.
+  #   r* = 0.10 sits at the conservative-middle of the empirically
+  #   documented Sahel anticipatory-action range:
+  #     - Cabot Venton et al. (2012, DFID): $1 → $3+ over 15 yrs
+  #         (r ≈ 0.33, upper bound)
+  #     - FAO Anticipation Hub (2023):    $1 → up to $7
+  #         (r ≈ 0.14, central estimate)
+  #     - WFP (2025, "Saving lives, time and money"): $1 → up to $34
+  #         (r ≈ 0.03, lower bound)
+  #     - FAO-WFP Anticipatory Action Strategy (2023): r ∈ [0.05, 0.30]
+  #   Sensitivity over r ∈ {0.05, 0.10, 0.20, 0.30, 0.50} reported
+  #   in outputs/tables/sensitivity_monthly_decision.csv.
+  cost_loss_ratio: 0.10
+  #
+  # ──────────────────────────────────────────────────────────────────
+  # Multi-tier trigger menu (matches WFP / IFRC FbF "trigger menu"
+  # operational standard).  Each tier ties to a different cost-loss
+  # regime and a different intervention class:
+  #   Silver   (r=0.05): pre-positioning, cooperative alerts
+  #                       — WFP 2025: $1 -> $34 saved (Nepal extreme)
+  #   Gold     (r=0.10): anticipatory cash transfers (= cost_loss_ratio)
+  #                       — FAO 2023: $1 -> $7 saved (central Sahel)
+  #   Platinum (r=0.20): emergency mobilisation, CERF disbursement
+  #                       — Cabot Venton 2012: $1 -> $3 saved (upper)
+  # ──────────────────────────────────────────────────────────────────
+  tier_threshold_silver: 0.05
+  tier_threshold_gold: 0.10
+  tier_threshold_platinum: 0.20
+  # Auxiliary quantiles for multi-quantile trigger illustration.
+  # Same per-market moving-block bootstrap, evaluated at three q's.
+  aux_quantiles: [0.90, 0.95, 0.99]
+  #
+  # alert_window = 6 months
+  #   Aligns with the Cadre Harmonisé analytical schedule: CH runs
+  #   two cycles per year (Oct/Nov and Feb/Mar), so one cycle = ~6
+  #   months. A 6-month rolling window produces at most one Red per
+  #   CH cycle when a crisis is genuinely escalating, matching the
+  #   operational reporting cadence end users already work to.
+  alert_window: 6
+  #
+  # alpha_red = 0.025  (false-alarm budget)
+  #   Across the test panel (~2 000 market × window trials), under
+  #   the null of correct calibration this implies expected ~50
+  #   false Reds, i.e. ≤ 1 false Red per market per 3.3 years.
+  #   Tighter (0.017) → 1 per 5 yrs;  looser (0.083) → 1 per yr.
+  #   alpha_yellow = 2 × alpha_red is the standard surveillance
+  #   "watch" level (Kulldorff scan-statistic convention).
+  alpha_red: 0.025
+  alpha_yellow: 0.05
+  #
+  # Event threshold: moving-block bootstrap 95th percentile of returns
+  # per market (paper §4.1.1 fn. 9; Künsch 1989).  Non-parametric,
+  # seasonality-preserving via 12-month overlapping blocks, 1000 samples.
+  # Parameters controlled by `bootstrap_n_samples` and
+  # `bootstrap_block_length` above.
+  #
+  # alert_threshold (flag cutoff in paper eq. 7)
+  #   E_it = 1{ p̂_it > alert_threshold }.  By construction the flag
+  #   cutoff equals the unconditional exceedance rate implied by q:
+  #   alert_threshold = 1 - quantile = 0.05 when q = 0.95.
+  alert_threshold: 0.05

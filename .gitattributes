@@ -1,0 +1,19 @@
+# Source and text files: normalise to LF in the repository.
+* text=auto eol=lf
+
+# Data, reference outputs and model files are stored byte-for-byte.
+data/**       -text
+reference/**  -text
+models/**     binary
+*.parquet     binary
+*.xlsx        binary
+*.xls         binary
+*.dta         binary
+*.tif         binary
+*.shp         binary
+*.shx         binary
+*.dbf         binary
+*.keras       binary
+*.pkl         binary
+*.pdf         binary
+*.png         binary

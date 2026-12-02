@@ -1,0 +1,2755 @@
+{
+  "name": "food-crises-price-signals-data",
+  "title": "Data of the replication package for 'Predicting Food Crises Using Price Signals'",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (author-built tables; third-party sources under their own licences, see README.md)"
+    }
+  ],
+  "resources": [
+    {
+      "name": "interim-conflict_features",
+      "path": "interim/conflict_features.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "demonstration_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_events",
+            "type": "integer"
+          },
+          {
+            "name": "demonstration_events",
+            "type": "integer"
+          },
+          {
+            "name": "political_violence_events",
+            "type": "integer"
+          },
+          {
+            "name": "log1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_demonstration_events",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-features_engineered",
+      "path": "interim/features_engineered.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "admin2",
+            "type": "string",
+            "description": "Second-level administrative unit"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "description": "Retail millet price, local currency per kg"
+          },
+          {
+            "name": "usdprice",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "YearMonth",
+            "type": "string"
+          },
+          {
+            "name": "Date",
+            "type": "datetime",
+            "description": "First day of the month"
+          },
+          {
+            "name": "Temperature",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation",
+            "type": "number"
+          },
+          {
+            "name": "CPI",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "demonstration_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_events",
+            "type": "integer"
+          },
+          {
+            "name": "demonstration_events",
+            "type": "integer"
+          },
+          {
+            "name": "political_violence_events",
+            "type": "integer"
+          },
+          {
+            "name": "log1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "real_price",
+            "type": "number",
+            "description": "Retail millet price deflated by the national CPI"
+          },
+          {
+            "name": "real_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "real_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "real_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "return_price",
+            "type": "number",
+            "description": "Monthly log change of the millet price (forecast target)"
+          },
+          {
+            "name": "return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "return_price_3m",
+            "type": "number"
+          },
+          {
+            "name": "return_price_6m",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "Country_Burkina",
+            "type": "number"
+          },
+          {
+            "name": "Country_Niger",
+            "type": "number"
+          },
+          {
+            "name": "admin1_norm",
+            "type": "string",
+            "description": "Region name in HFID spelling (upper case, no accents)"
+          },
+          {
+            "name": "dist_to_capital_km",
+            "type": "number"
+          },
+          {
+            "name": "dist_to_border_km",
+            "type": "number"
+          },
+          {
+            "name": "pop_density_25km",
+            "type": "number"
+          },
+          {
+            "name": "is_ramadan",
+            "type": "integer"
+          },
+          {
+            "name": "is_lean",
+            "type": "integer"
+          },
+          {
+            "name": "is_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "is_post_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_mean_50km",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_cv_50km",
+            "type": "number"
+          },
+          {
+            "name": "elevation_buffer_mean_m",
+            "type": "number"
+          },
+          {
+            "name": "slope_buffer_mean_deg",
+            "type": "number"
+          },
+          {
+            "name": "cropland_fraction_10km",
+            "type": "number"
+          },
+          {
+            "name": "travel_time_to_city_min",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "lag1_chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "lag1_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-gee_features",
+      "path": "interim/gee_features.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-gee_features_extended",
+      "path": "interim/gee_features_extended.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-gee_static_buffer_features",
+      "path": "interim/gee_static_buffer_features.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "chirps_rain_climatology_mean_50km",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_cv_50km",
+            "type": "number"
+          },
+          {
+            "name": "elevation_buffer_mean_m",
+            "type": "number"
+          },
+          {
+            "name": "slope_buffer_mean_deg",
+            "type": "number"
+          },
+          {
+            "name": "cropland_fraction_10km",
+            "type": "number"
+          },
+          {
+            "name": "travel_time_to_city_min",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-macro_features",
+      "path": "interim/macro_features.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "fao_cereal_index",
+            "type": "number"
+          },
+          {
+            "name": "oil_brent_usd",
+            "type": "number"
+          },
+          {
+            "name": "cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "oil_brent_return",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-market_attrition_extended",
+      "path": "interim/market_attrition_extended.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "in_extended",
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-market_calendar_features",
+      "path": "interim/market_calendar_features.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "is_ramadan",
+            "type": "integer"
+          },
+          {
+            "name": "is_lean",
+            "type": "integer"
+          },
+          {
+            "name": "is_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "is_post_harvest",
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-market_gis_features",
+      "path": "interim/market_gis_features.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "country_label",
+            "type": "string"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "rainfall_annual_mean",
+            "type": "number"
+          },
+          {
+            "name": "rainfall_cv",
+            "type": "number"
+          },
+          {
+            "name": "elevation_m",
+            "type": "number"
+          },
+          {
+            "name": "dist_to_capital_km",
+            "type": "number"
+          },
+          {
+            "name": "dist_to_border_km",
+            "type": "number"
+          },
+          {
+            "name": "pop_density_25km",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-price_panel_extended",
+      "path": "interim/price_panel_extended.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "description": "Retail millet price, local currency per kg"
+          },
+          {
+            "name": "usdprice",
+            "type": "number"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "admin2",
+            "type": "string",
+            "description": "Second-level administrative unit"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "Temperature",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation",
+            "type": "number"
+          },
+          {
+            "name": "CPI",
+            "type": "number"
+          },
+          {
+            "name": "YearMonth",
+            "type": "string"
+          },
+          {
+            "name": "Date",
+            "type": "datetime",
+            "description": "First day of the month"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-price_panel_merged",
+      "path": "interim/price_panel_merged.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "admin2",
+            "type": "string",
+            "description": "Second-level administrative unit"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "description": "Retail millet price, local currency per kg"
+          },
+          {
+            "name": "usdprice",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "YearMonth",
+            "type": "string"
+          },
+          {
+            "name": "Date",
+            "type": "datetime",
+            "description": "First day of the month"
+          },
+          {
+            "name": "Temperature",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation",
+            "type": "number"
+          },
+          {
+            "name": "CPI",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "demonstration_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_events",
+            "type": "integer"
+          },
+          {
+            "name": "demonstration_events",
+            "type": "integer"
+          },
+          {
+            "name": "political_violence_events",
+            "type": "integer"
+          },
+          {
+            "name": "log1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_demonstration_events",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-substitute_prices",
+      "path": "interim/substitute_prices.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "national_millet_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "national_millet_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag2",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "interim-substitute_prices_admin1",
+      "path": "interim/substitute_prices_admin1.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "admin1_millet_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "admin1_millet_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag2",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "derived-acled_admin2_monthly",
+      "path": "derived/acled_admin2_monthly.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "admin2_norm",
+            "type": "string",
+            "description": "Admin2 name in HFID spelling (upper case, no accents)"
+          },
+          {
+            "name": "ym",
+            "type": "string",
+            "description": "Month, YYYY-MM"
+          },
+          {
+            "name": "events",
+            "type": "integer",
+            "description": "ACLED events in the month"
+          },
+          {
+            "name": "fatalities",
+            "type": "number",
+            "description": "ACLED reported fatalities in the month"
+          }
+        ]
+      }
+    },
+    {
+      "name": "derived-covariates-admin2_characteristics",
+      "path": "derived/covariates/admin2_characteristics.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "admin2_norm",
+            "type": "string",
+            "description": "Admin2 name in HFID spelling (upper case, no accents)"
+          },
+          {
+            "name": "admin1_norm",
+            "type": "string",
+            "description": "Region name in HFID spelling (upper case, no accents)"
+          },
+          {
+            "name": "adm1",
+            "type": "string"
+          },
+          {
+            "name": "adm2",
+            "type": "string"
+          },
+          {
+            "name": "source_units",
+            "type": "string"
+          },
+          {
+            "name": "pcode",
+            "type": "number"
+          },
+          {
+            "name": "pop_2020",
+            "type": "number",
+            "description": "Population 2020 (WorldPop, 1 km)"
+          },
+          {
+            "name": "access_min_popw",
+            "type": "number",
+            "description": "Population-weighted travel time to the nearest city of 50,000+ (minutes)"
+          },
+          {
+            "name": "access_min_area",
+            "type": "number",
+            "description": "Area-weighted travel time to the nearest city of 50,000+ (minutes)"
+          },
+          {
+            "name": "cropland_share",
+            "type": "number",
+            "description": "Share of area under cropland (ESA WorldCover 2020)"
+          },
+          {
+            "name": "dist_capital_km",
+            "type": "number",
+            "description": "Distance from the unit's centroid to the national capital (km)"
+          },
+          {
+            "name": "area_km2",
+            "type": "number",
+            "description": "Area of the unit (km2)"
+          },
+          {
+            "name": "log_pop",
+            "type": "number",
+            "description": "log of pop_2020"
+          }
+        ]
+      }
+    },
+    {
+      "name": "derived-market_travel_time",
+      "path": "derived/market_travel_time.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "from_market",
+            "type": "string"
+          },
+          {
+            "name": "to_market",
+            "type": "string"
+          },
+          {
+            "name": "from_country",
+            "type": "string"
+          },
+          {
+            "name": "to_country",
+            "type": "string"
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "description": "Motorised travel time between the two markets (minutes)"
+          },
+          {
+            "name": "km_great_circle",
+            "type": "number",
+            "description": "Great-circle distance between the two markets (km)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "derived-markets",
+      "path": "derived/markets.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-market_admin",
+      "path": "reference/market_admin.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "admin2",
+            "type": "string",
+            "description": "Second-level administrative unit"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-market_neighbours_used",
+      "path": "reference/market_neighbours_used.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "k",
+            "type": "integer"
+          },
+          {
+            "name": "neighbour",
+            "type": "string"
+          },
+          {
+            "name": "match_share",
+            "type": "number"
+          },
+          {
+            "name": "n_months",
+            "type": "integer"
+          },
+          {
+            "name": "n_months_neighbour_priced",
+            "type": "integer"
+          },
+          {
+            "name": "match_share_priced",
+            "type": "number"
+          },
+          {
+            "name": "fig_s1_neighbour",
+            "type": "string"
+          },
+          {
+            "name": "n_tied",
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "processed-bootstrap_thresholds_q95",
+      "path": "processed/bootstrap_thresholds_q95.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "horizon",
+            "type": "integer"
+          },
+          {
+            "name": "mean_threshold",
+            "type": "number"
+          },
+          {
+            "name": "lower_threshold",
+            "type": "number"
+          },
+          {
+            "name": "upper_threshold",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "processed-test",
+      "path": "processed/test.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "admin2",
+            "type": "string",
+            "description": "Second-level administrative unit"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "description": "Retail millet price, local currency per kg"
+          },
+          {
+            "name": "usdprice",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "YearMonth",
+            "type": "string"
+          },
+          {
+            "name": "Date",
+            "type": "datetime",
+            "description": "First day of the month"
+          },
+          {
+            "name": "Temperature",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation",
+            "type": "number"
+          },
+          {
+            "name": "CPI",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "demonstration_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_events",
+            "type": "integer"
+          },
+          {
+            "name": "demonstration_events",
+            "type": "integer"
+          },
+          {
+            "name": "political_violence_events",
+            "type": "integer"
+          },
+          {
+            "name": "log1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "real_price",
+            "type": "number",
+            "description": "Retail millet price deflated by the national CPI"
+          },
+          {
+            "name": "real_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "real_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "real_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "return_price",
+            "type": "number",
+            "description": "Monthly log change of the millet price (forecast target)"
+          },
+          {
+            "name": "return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "return_price_3m",
+            "type": "number"
+          },
+          {
+            "name": "return_price_6m",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "Country_Burkina",
+            "type": "number"
+          },
+          {
+            "name": "Country_Niger",
+            "type": "number"
+          },
+          {
+            "name": "admin1_norm",
+            "type": "string",
+            "description": "Region name in HFID spelling (upper case, no accents)"
+          },
+          {
+            "name": "dist_to_capital_km",
+            "type": "number"
+          },
+          {
+            "name": "dist_to_border_km",
+            "type": "number"
+          },
+          {
+            "name": "pop_density_25km",
+            "type": "number"
+          },
+          {
+            "name": "is_ramadan",
+            "type": "integer"
+          },
+          {
+            "name": "is_lean",
+            "type": "integer"
+          },
+          {
+            "name": "is_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "is_post_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_mean_50km",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_cv_50km",
+            "type": "number"
+          },
+          {
+            "name": "elevation_buffer_mean_m",
+            "type": "number"
+          },
+          {
+            "name": "slope_buffer_mean_deg",
+            "type": "number"
+          },
+          {
+            "name": "cropland_fraction_10km",
+            "type": "number"
+          },
+          {
+            "name": "travel_time_to_city_min",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "lag1_chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "lag1_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "processed-test_extended",
+      "path": "processed/test_extended.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "Date",
+            "type": "datetime",
+            "description": "First day of the month"
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "description": "Retail millet price, local currency per kg"
+          },
+          {
+            "name": "usdprice",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "Country_Burkina",
+            "type": "number"
+          },
+          {
+            "name": "Country_Niger",
+            "type": "number"
+          },
+          {
+            "name": "lag1_Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "dist_to_capital_km",
+            "type": "number"
+          },
+          {
+            "name": "is_ramadan",
+            "type": "integer"
+          },
+          {
+            "name": "is_lean",
+            "type": "integer"
+          },
+          {
+            "name": "is_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "is_post_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "lag1_fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag1_chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "lag1_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "slope_buffer_mean_deg",
+            "type": "number"
+          },
+          {
+            "name": "travel_time_to_city_min",
+            "type": "number"
+          },
+          {
+            "name": "political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "demonstration_events",
+            "type": "integer"
+          },
+          {
+            "name": "return_price",
+            "type": "number",
+            "description": "Monthly log change of the millet price (forecast target)"
+          },
+          {
+            "name": "return_price_3m",
+            "type": "number"
+          },
+          {
+            "name": "return_price_6m",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "processed-train",
+      "path": "processed/train.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "admin2",
+            "type": "string",
+            "description": "Second-level administrative unit"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "description": "Retail millet price, local currency per kg"
+          },
+          {
+            "name": "usdprice",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "YearMonth",
+            "type": "string"
+          },
+          {
+            "name": "Date",
+            "type": "datetime",
+            "description": "First day of the month"
+          },
+          {
+            "name": "Temperature",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation",
+            "type": "number"
+          },
+          {
+            "name": "CPI",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "demonstration_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_events",
+            "type": "integer"
+          },
+          {
+            "name": "demonstration_events",
+            "type": "integer"
+          },
+          {
+            "name": "political_violence_events",
+            "type": "integer"
+          },
+          {
+            "name": "log1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "real_price",
+            "type": "number",
+            "description": "Retail millet price deflated by the national CPI"
+          },
+          {
+            "name": "real_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "real_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "real_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "return_price",
+            "type": "number",
+            "description": "Monthly log change of the millet price (forecast target)"
+          },
+          {
+            "name": "return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "return_price_3m",
+            "type": "number"
+          },
+          {
+            "name": "return_price_6m",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "Country_Burkina",
+            "type": "number"
+          },
+          {
+            "name": "Country_Niger",
+            "type": "number"
+          },
+          {
+            "name": "admin1_norm",
+            "type": "string",
+            "description": "Region name in HFID spelling (upper case, no accents)"
+          },
+          {
+            "name": "dist_to_capital_km",
+            "type": "number"
+          },
+          {
+            "name": "dist_to_border_km",
+            "type": "number"
+          },
+          {
+            "name": "pop_density_25km",
+            "type": "number"
+          },
+          {
+            "name": "is_ramadan",
+            "type": "integer"
+          },
+          {
+            "name": "is_lean",
+            "type": "integer"
+          },
+          {
+            "name": "is_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "is_post_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_mean_50km",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_cv_50km",
+            "type": "number"
+          },
+          {
+            "name": "elevation_buffer_mean_m",
+            "type": "number"
+          },
+          {
+            "name": "slope_buffer_mean_deg",
+            "type": "number"
+          },
+          {
+            "name": "cropland_fraction_10km",
+            "type": "number"
+          },
+          {
+            "name": "travel_time_to_city_min",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "lag1_chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "lag1_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "processed-validation",
+      "path": "processed/validation.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "Country",
+            "type": "string",
+            "description": "Country (Burkina, Mali, Niger)"
+          },
+          {
+            "name": "market",
+            "type": "string",
+            "description": "WFP market name"
+          },
+          {
+            "name": "admin1",
+            "type": "string",
+            "description": "First-level administrative unit (region)"
+          },
+          {
+            "name": "admin2",
+            "type": "string",
+            "description": "Second-level administrative unit"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (decimal degrees, WGS84)"
+          },
+          {
+            "name": "Year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "Month",
+            "type": "integer",
+            "description": "Calendar month (1-12)"
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "description": "Retail millet price, local currency per kg"
+          },
+          {
+            "name": "usdprice",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "YearMonth",
+            "type": "string"
+          },
+          {
+            "name": "Date",
+            "type": "datetime",
+            "description": "First day of the month"
+          },
+          {
+            "name": "Temperature",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation",
+            "type": "number"
+          },
+          {
+            "name": "CPI",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "demonstration_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "civilian_targeting_events",
+            "type": "integer"
+          },
+          {
+            "name": "demonstration_events",
+            "type": "integer"
+          },
+          {
+            "name": "political_violence_events",
+            "type": "integer"
+          },
+          {
+            "name": "log1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "log1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "real_price",
+            "type": "number",
+            "description": "Retail millet price deflated by the national CPI"
+          },
+          {
+            "name": "real_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "real_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "real_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "return_price",
+            "type": "number",
+            "description": "Monthly log change of the millet price (forecast target)"
+          },
+          {
+            "name": "return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "return_price_3m",
+            "type": "number"
+          },
+          {
+            "name": "return_price_6m",
+            "type": "number"
+          },
+          {
+            "name": "Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_1",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_2",
+            "type": "number"
+          },
+          {
+            "name": "lag1_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "lag2_return_price_nearest_market_3",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_political_violence_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_civilian_targeting_fatalities",
+            "type": "number"
+          },
+          {
+            "name": "dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag1_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "lag2_dlog1p_demonstration_events",
+            "type": "number"
+          },
+          {
+            "name": "Country_Burkina",
+            "type": "number"
+          },
+          {
+            "name": "Country_Niger",
+            "type": "number"
+          },
+          {
+            "name": "admin1_norm",
+            "type": "string",
+            "description": "Region name in HFID spelling (upper case, no accents)"
+          },
+          {
+            "name": "dist_to_capital_km",
+            "type": "number"
+          },
+          {
+            "name": "dist_to_border_km",
+            "type": "number"
+          },
+          {
+            "name": "pop_density_25km",
+            "type": "number"
+          },
+          {
+            "name": "is_ramadan",
+            "type": "integer"
+          },
+          {
+            "name": "is_lean",
+            "type": "integer"
+          },
+          {
+            "name": "is_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "is_post_harvest",
+            "type": "integer"
+          },
+          {
+            "name": "cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "national_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag1",
+            "type": "number"
+          },
+          {
+            "name": "admin1_sorghum_return_lag2",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_mean_50km",
+            "type": "number"
+          },
+          {
+            "name": "chirps_rain_climatology_cv_50km",
+            "type": "number"
+          },
+          {
+            "name": "elevation_buffer_mean_m",
+            "type": "number"
+          },
+          {
+            "name": "slope_buffer_mean_deg",
+            "type": "number"
+          },
+          {
+            "name": "cropland_fraction_10km",
+            "type": "number"
+          },
+          {
+            "name": "travel_time_to_city_min",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "previous_season_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_Precipitation_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fao_cereal_index_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_oil_brent_return",
+            "type": "number"
+          },
+          {
+            "name": "lag1_cpi_mom_inflation",
+            "type": "number"
+          },
+          {
+            "name": "lag1_chirps_rainfall_z",
+            "type": "number"
+          },
+          {
+            "name": "lag1_ndvi_anomaly_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_surface_z_diff",
+            "type": "number"
+          },
+          {
+            "name": "lag1_fldas_soil_moisture_rootzone_z_diff",
+            "type": "number"
+          }
+        ]
+      }
+    }
+  ]
+}

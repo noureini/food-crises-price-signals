@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Same quadrant & Cohen's $\kappa$ & Same Alert status \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{A. Simpler models}} \\
+Single-component Laplace network ($K=1$, own search) & 0.55 & 0.36 & 0.83 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{B. Market-connection inputs}} \\
+3 nearest by distance (paper rule, rebuilt) & 0.54 & 0.35 & 0.83 \\
+3 nearest within country & 0.55 & 0.35 & 0.84 \\
+3 quickest by travel time & 0.47 & 0.25 & 0.81 \\
+3 quickest by travel time, within country & 0.50 & 0.28 & 0.82 \\
+Nearest market only & 0.57 & 0.40 & 0.87 \\
+No neighbour inputs & 0.62 & 0.46 & 0.85 \\
+\bottomrule
+\end{tabular}

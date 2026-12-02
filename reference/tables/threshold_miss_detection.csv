@@ -1,0 +1,61 @@
+method,crisis_id,crisis,scope,detection_rate,n_alerts,n_market_months
+naive_10pct,crisis_2005,2005 Niger,core,0.254545,28,110
+naive_10pct,crisis_2005,2005 Niger,broad,0.243655,48,197
+naive_10pct,crisis_2008,2007-08 Global,core,0.157407,51,324
+naive_10pct,crisis_2008,2007-08 Global,broad,0.097589,85,871
+naive_10pct,crisis_2012,2010-12 Sahel,core,0.242308,63,260
+naive_10pct,crisis_2012,2010-12 Sahel,broad,0.138983,82,590
+naive_10pct,crisis_2018,2017-18 Regional,core,0.0673077,28,416
+naive_10pct,crisis_2018,2017-18 Regional,broad,0.0553977,39,704
+naive_10pct,crisis_2022,2020-22 Compound,core,0.0585859,29,495
+naive_10pct,crisis_2022,2020-22 Compound,broad,0.1279,215,1681
+naive_10pct,all,All 5 crises,core,0.123988,199,1605
+naive_10pct,all,All 5 crises,broad,0.116003,469,4043
+bootstrap_q95,crisis_2005,2005 Niger,core,0.0545455,6,110
+bootstrap_q95,crisis_2005,2005 Niger,broad,0.0558376,11,197
+bootstrap_q95,crisis_2008,2007-08 Global,core,0.12963,42,324
+bootstrap_q95,crisis_2008,2007-08 Global,broad,0.0895522,78,871
+bootstrap_q95,crisis_2012,2010-12 Sahel,core,0.246154,64,260
+bootstrap_q95,crisis_2012,2010-12 Sahel,broad,0.140678,83,590
+bootstrap_q95,crisis_2018,2017-18 Regional,core,0.108173,45,416
+bootstrap_q95,crisis_2018,2017-18 Regional,broad,0.107955,76,704
+bootstrap_q95,crisis_2022,2020-22 Compound,core,0.0464646,23,495
+bootstrap_q95,crisis_2022,2020-22 Compound,broad,0.110054,185,1681
+bootstrap_q95,all,All 5 crises,core,0.11215,180,1605
+bootstrap_q95,all,All 5 crises,broad,0.107099,433,4043
+ifpa_05,crisis_2005,2005 Niger,core,0.617978,55,89
+ifpa_05,crisis_2005,2005 Niger,broad,0.627329,101,161
+ifpa_05,crisis_2008,2007-08 Global,core,0.579365,146,252
+ifpa_05,crisis_2008,2007-08 Global,broad,0.431517,293,679
+ifpa_05,crisis_2012,2010-12 Sahel,core,0.657692,171,260
+ifpa_05,crisis_2012,2010-12 Sahel,broad,0.645763,381,590
+ifpa_05,crisis_2018,2017-18 Regional,core,0.543269,226,416
+ifpa_05,crisis_2018,2017-18 Regional,broad,0.392045,276,704
+ifpa_05,crisis_2022,2020-22 Compound,core,0.337374,167,495
+ifpa_05,crisis_2022,2020-22 Compound,broad,0.550863,926,1681
+ifpa_05,all,All 5 crises,core,0.505952,765,1512
+ifpa_05,all,All 5 crises,broad,0.518218,1977,3815
+ifpa_10,crisis_2005,2005 Niger,core,0.550562,49,89
+ifpa_10,crisis_2005,2005 Niger,broad,0.559006,90,161
+ifpa_10,crisis_2008,2007-08 Global,core,0.34127,86,252
+ifpa_10,crisis_2008,2007-08 Global,broad,0.253314,172,679
+ifpa_10,crisis_2012,2010-12 Sahel,core,0.507692,132,260
+ifpa_10,crisis_2012,2010-12 Sahel,broad,0.513559,303,590
+ifpa_10,crisis_2018,2017-18 Regional,core,0.180288,75,416
+ifpa_10,crisis_2018,2017-18 Regional,broad,0.133523,94,704
+ifpa_10,crisis_2022,2020-22 Compound,core,0.145455,72,495
+ifpa_10,crisis_2022,2020-22 Compound,broad,0.381321,641,1681
+ifpa_10,all,All 5 crises,core,0.27381,414,1512
+ifpa_10,all,All 5 crises,broad,0.34076,1300,3815
+nexq,crisis_2005,2005 Niger,core,0.0909091,10,110
+nexq,crisis_2005,2005 Niger,broad,0.0558376,11,197
+nexq,crisis_2008,2007-08 Global,core,0.0709877,23,324
+nexq,crisis_2008,2007-08 Global,broad,0.0355913,31,871
+nexq,crisis_2012,2010-12 Sahel,core,0.157692,41,260
+nexq,crisis_2012,2010-12 Sahel,broad,0.0830508,49,590
+nexq,crisis_2018,2017-18 Regional,core,0.0240385,10,416
+nexq,crisis_2018,2017-18 Regional,broad,0.0170455,12,704
+nexq,crisis_2022,2020-22 Compound,core,0.0383838,19,495
+nexq,crisis_2022,2020-22 Compound,broad,0.0731707,123,1681
+nexq,all,All 5 crises,core,0.0641745,103,1605
+nexq,all,All 5 crises,broad,0.0558991,226,4043

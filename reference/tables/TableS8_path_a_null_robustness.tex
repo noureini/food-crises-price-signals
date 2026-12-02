@@ -1,0 +1,49 @@
+\begin{table}[!ht]
+\centering
+\caption*{\textbf{Path A null: robustness to threshold definition.} \\[0.4em]\footnotesize Dependent variable: logit-transformed admin2-month rCSI prevalence. Each cell is a separate univariate two-way fixed-effects regression (admin2 $+$ year-month). Standard errors are clustered at \textbf{admin1}; significance is from a wild-cluster bootstrap (9{,}999 reps, Rademacher, restricted residuals) over the admin1 clusters, not from the analytical SE.}
+\vspace{0.5em}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l C{1.5cm} C{1.5cm} C{1.5cm} C{1.5cm}}
+\toprule
+ & $h\!=\!1$ & $h\!=\!2$ & $h\!=\!3$ & $h\!=\!4$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Frozen anchor (training-period $q_{0.95}$)}} \\[0.2em]
+\quad rCSI mean (typical day) & $+0.292$ & $-0.268$ & $-0.414$ & $-0.589$ \\
+ & {\scriptsize(0.294)} & {\scriptsize(0.320)} & {\scriptsize(0.219)} & {\scriptsize(0.288)} \\
+\quad rCSI max (worst day) & $+0.273$ & $-0.176$ & $-0.497$\pstar{*} & $-0.555$ \\
+ & {\scriptsize(0.267)} & {\scriptsize(0.268)} & {\scriptsize(0.213)} & {\scriptsize(0.272)} \\
+\quad rCSI min (best day) & $+0.341$ & $-0.271$ & $-0.545$ & $-0.924$\pstar{*} \\
+ & {\scriptsize(0.324)} & {\scriptsize(0.390)} & {\scriptsize(0.285)} & {\scriptsize(0.327)} \\
+\quad Within-$R^2$ (mean) & 0.0014 & 0.0011 & 0.0029 & 0.0058 \\
+\quad $n$ / admin1 clusters & 1361 / 27 & 1376 / 27 & 1389 / 27 & 1401 / 27 \\
+\addlinespace[0.45em]
+\multicolumn{5}{l}{\textit{Panel B: Rolling anchor (12-month $q_{0.95}$)}} \\[0.2em]
+\quad rCSI mean (typical day) & $-0.121$ & $-0.344$\pstar{*} & $-0.343$\pstar{*} & $-0.205$ \\
+ & {\scriptsize(0.125)} & {\scriptsize(0.125)} & {\scriptsize(0.120)} & {\scriptsize(0.128)} \\
+\quad rCSI max (worst day) & $-0.179$ & $-0.368$\pstar{*} & $-0.430$\pstar{**} & $-0.226$ \\
+ & {\scriptsize(0.122)} & {\scriptsize(0.125)} & {\scriptsize(0.122)} & {\scriptsize(0.122)} \\
+\quad rCSI min (best day) & $-0.036$ & $-0.205$ & $-0.273$\pstar{*} & $-0.263$ \\
+ & {\scriptsize(0.131)} & {\scriptsize(0.140)} & {\scriptsize(0.128)} & {\scriptsize(0.162)} \\
+\quad Within-$R^2$ (mean) & 0.0011 & 0.0082 & 0.0085 & 0.0030 \\
+\quad $n$ / admin1 clusters & 1361 / 27 & 1376 / 27 & 1389 / 27 & 1401 / 27 \\
+\addlinespace[0.45em]
+\multicolumn{5}{l}{\textit{Panel C: Traffic-light categorical}} \\[0.2em]
+\quad rCSI mean (typical day) & $-0.027$ & $-0.030$ & $-0.052$ & $-0.048$ \\
+ & {\scriptsize(0.034)} & {\scriptsize(0.029)} & {\scriptsize(0.024)} & {\scriptsize(0.037)} \\
+\quad rCSI max (worst day) & $-0.017$ & $-0.017$ & $-0.044$ & $-0.033$ \\
+ & {\scriptsize(0.030)} & {\scriptsize(0.028)} & {\scriptsize(0.023)} & {\scriptsize(0.037)} \\
+\quad rCSI min (best day) & $-0.059$ & $-0.070$ & $-0.106$ & $-0.105$ \\
+ & {\scriptsize(0.075)} & {\scriptsize(0.063)} & {\scriptsize(0.054)} & {\scriptsize(0.058)} \\
+\quad Within-$R^2$ (mean) & 0.0004 & 0.0005 & 0.0015 & 0.0012 \\
+\quad $n$ / admin1 clusters & 1361 / 27 & 1376 / 27 & 1389 / 27 & 1401 / 27 \\
+\addlinespace[0.45em]
+\bottomrule
+\end{tabular}
+\vspace{0.5em}
+\begin{minipage}{0.95\textwidth}
+\scriptsize
+\textit{Notes.} The threshold-crossing pathway is uninformative about household coping under every threshold definition we test: a frozen training-period anchor, a 12-month rolling anchor, and the categorical traffic-light encoding, across all three rCSI aggregations and all four forecast horizons. 29 of the 36 estimated cells are insignificant at the 5\% level under the wild-cluster bootstrap. The 7 exceptions are panel a: frozen anchor, rcsi max (worst day), $h=3$ ($-0.497$, $p=0.036$); panel a: frozen anchor, rcsi min (best day), $h=4$ ($-0.924$, $p=0.021$); panel b: rolling anchor, rcsi mean (typical day), $h=2$ ($-0.344$, $p=0.018$); panel b: rolling anchor, rcsi mean (typical day), $h=3$ ($-0.343$, $p=0.014$); panel b: rolling anchor, rcsi max (worst day), $h=2$ ($-0.368$, $p=0.011$); panel b: rolling anchor, rcsi max (worst day), $h=3$ ($-0.430$, $p=0.005$); panel b: rolling anchor, rcsi min (best day), $h=3$ ($-0.273$, $p=0.045$) --- isolated cells on the \emph{secondary} rCSI aggregations (the within-month best- and worst-day prevalences), carrying the \emph{wrong} sign for a crisis indicator, at no consistent horizon, and at a rate close to what 5\%-level testing over 36 cells produces by chance ($\approx1.8$ expected). No coefficient on the primary rCSI mean is significant at any horizon under any threshold definition, and the within-$R^2$ never exceeds 0.01 (maximum 0.0139). Because the rCSI prevalence is admin1-representative (invariant within admin1), inference is clustered at admin1 rather than admin2, matching every other rCSI table in the paper; the analytical clustered SE is reported in parentheses. \pstar{*}$p<0.05$; \pstar{**}$p<0.01$; \pstar{***}$p<0.001$.
+\end{minipage}
+\label{tab:patha_null}
+\end{table}

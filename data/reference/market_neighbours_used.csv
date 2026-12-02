@@ -1,0 +1,172 @@
+market,k,neighbour,match_share,n_months,n_months_neighbour_priced,match_share_priced,fig_s1_neighbour,n_tied
+Agadez Commune,1,Arlit,0.7778,216,168,1.0,Arlit,1
+Agadez Commune,2,Tchintabaraden,0.6667,216,168,0.8571,Tchintabaraden,1
+Agadez Commune,3,Tounfafi,0.6111,216,192,0.6875,Tounfafi,1
+Arlit,1,Agadez Commune,0.875,192,168,1.0,Agadez Commune,1
+Arlit,2,Tchintabaraden,0.75,192,168,0.8571,Tchintabaraden,1
+Arlit,3,Tounfafi,0.6875,192,156,0.8462,Tounfafi,1
+Badalabougou,1,Dibida,1.0,192,192,1.0,Niarela,1
+Badalabougou,2,Fadjiguila,0.9375,192,180,1.0,Medine,1
+Badalabougou,3,Medine,0.9635,192,192,0.9635,Fadjiguila,1
+Balayara,1,Loga,0.7333,180,132,1.0,Loga,1
+Balayara,2,Filingue,0.6,180,156,0.6923,Filingue,1
+Balayara,3,Harobanda,0.6667,180,180,0.6667,Harobanda,1
+Banfora,1,Sikasso Centre,1.0,240,240,1.0,Sikasso Centre,1
+Banfora,2,Sikasso Médine,0.8,240,192,1.0,Sikasso Médine,1
+Banfora,3,Diebougou,0.8,240,240,0.8,Diebougou,1
+Bousse,1,Ouagadougou (Sankaryare),1.0,216,216,1.0,Ouagadougou (Sankaryare),1
+Bousse,2,Koudougou,1.0,216,216,1.0,Koudougou,1
+Bousse,3,Gourcy,1.0,216,216,1.0,Gourcy,1
+Dan Issa,1,Maradi Commune,0.7059,204,144,1.0,Maradi Commune,1
+Dan Issa,2,Sabon Machi,0.5294,204,168,0.6429,Sabon Machi,1
+Dan Issa,3,Tessaoua,0.4706,204,168,0.5714,Tessaoua,1
+Dibida,1,Fadjiguila,0.9375,192,180,1.0,Niarela,1
+Dibida,2,Medine,0.9635,192,192,0.9635,Medine,1
+Dibida,3,Niarela,0.9792,192,192,0.9792,Fadjiguila,1
+Diebougou,1,Banfora,1.0,240,240,1.0,Banfora,1
+Diebougou,2,Koudougou,1.0,240,240,1.0,Koudougou,1
+Diebougou,3,Tougan,1.0,240,240,1.0,Tougan,1
+Diffa Commune,1,Nguigmi,0.8421,228,192,1.0,Nguigmi,1
+Diffa Commune,2,Goure,0.6886,228,192,0.8177,Goure,1
+Diffa Commune,3,Dungass,0.5789,228,204,0.6471,Dungass,1
+Djibo,1,Kongoussi,0.95,240,228,1.0,Kongoussi,1
+Djibo,2,Gourcy,0.85,240,216,0.9444,Gourcy,1
+Djibo,3,Gorom Gorom,0.85,240,240,0.85,Gorom Gorom,1
+Dogondoutchi,1,Loga,0.8125,192,156,1.0,Loga,1
+Dogondoutchi,2,Filingue,0.5625,192,144,0.75,Filingue,1
+Dogondoutchi,3,Balayara,0.5625,192,144,0.75,Balayara,1
+Dori,1,Gorom Gorom,1.0,240,240,1.0,Gorom Gorom,1
+Dori,2,Fada N'Gourma,0.95,240,228,1.0,Fada N'Gourma,1
+Dori,3,Tillaberi Commune,0.85,240,216,0.9444,Tillaberi Commune,1
+Dungass,1,Zinder Commune,0.8333,216,180,1.0,Zinder Commune,1
+Dungass,2,Matameye,0.7269,216,192,0.8177,Matameye,1
+Dungass,3,Koundoumaoua,0.6667,216,204,0.7059,Koundoumaoua,1
+Fada N'Gourma,1,Tenkodogo,1.0,228,228,1.0,Tenkodogo,1
+Fada N'Gourma,2,Dori,1.0,228,228,1.0,Dori,1
+Fada N'Gourma,3,Ouagadougou (Sankaryare),1.0,228,228,1.0,Ouagadougou (Sankaryare),1
+Fadjiguila,1,Medine,0.55,180,180,0.55,Niarela,1
+Fadjiguila,2,Medine,1.0,180,180,1.0,Medine,1
+Fadjiguila,3,Niarela,1.0,180,180,1.0,Dibida,1
+Faladié,1,Niamakoro,1.0,192,192,1.0,Niamakoro,1
+Faladié,2,Badalabougou,1.0,192,192,1.0,Badalabougou,1
+Faladié,3,Dibida,1.0,192,192,1.0,Niarela,1
+Filingue,1,Balayara,0.8667,180,156,1.0,Balayara,1
+Filingue,2,Loga,0.6,180,132,0.8182,Loga,1
+Filingue,3,Dogondoutchi,0.4667,180,144,0.5833,Dogondoutchi,1
+Gao,1,Gorom Gorom,1.0,216,216,1.0,Gorom Gorom,1
+Gao,2,Tillaberi Commune,0.8889,216,192,1.0,Tillaberi Commune,1
+Gao,3,Djibo,0.8889,216,216,0.8889,Djibo,1
+Gaya,1,Kirtachi,0.1814,204,180,0.2056,Kirtachi,1
+Gaya,2,Kirtachi,0.7059,204,180,0.8,Loga,1
+Gaya,3,Loga,0.4755,204,156,0.6218,Dogondoutchi,1
+Gorom Gorom,1,Dori,1.0,240,240,1.0,Dori,1
+Gorom Gorom,2,Djibo,1.0,240,240,1.0,Djibo,1
+Gorom Gorom,3,Tillaberi Commune,0.9,240,216,1.0,Tillaberi Commune,1
+Gourcy,1,Tougan,1.0,216,216,1.0,Tougan,1
+Gourcy,2,Bousse,1.0,216,216,1.0,Bousse,1
+Gourcy,3,Kongoussi,0.9444,216,204,1.0,Kongoussi,1
+Goure,1,Zinder Commune,0.75,192,144,1.0,Zinder Commune,1
+Goure,2,Dungass,0.6927,192,168,0.7917,Dungass,1
+Goure,3,Matameye,0.5729,192,168,0.6548,Matameye,1
+Harobanda,1,Katako,0.85,240,204,1.0,Katako,1
+Harobanda,2,Kirtachi,0.75,240,216,0.8333,Kirtachi,1
+Harobanda,3,Balayara,0.55,240,180,0.7333,Balayara,1
+Katako,1,Kirtachi,0.0245,204,180,0.0278,Harobanda,1
+Katako,2,Kirtachi,0.8824,204,180,1.0,Kirtachi,1
+Katako,3,Balayara,0.6471,204,144,0.9167,Balayara,1
+Kayes Centre,1,Ouolofobougou,1.0,192,192,1.0,Ouolofobougou,1
+Kayes Centre,2,Dibida,1.0,192,192,1.0,Niarela,1
+Kayes Centre,3,Fadjiguila,0.9375,192,180,1.0,Medine,1
+Kirtachi,1,Harobanda,0.2269,216,216,0.2269,Katako,1
+Kirtachi,2,Harobanda,0.7778,216,216,0.7778,Harobanda,1
+Kirtachi,3,Katako,0.6157,216,180,0.7389,Balayara,1
+Kongoussi,1,Bousse,0.8947,228,204,1.0,Bousse,1
+Kongoussi,2,Djibo,0.8947,228,228,0.8947,Djibo,1
+Kongoussi,3,Gourcy,0.8947,228,204,1.0,Gourcy,1
+Koudougou,1,Bousse,0.9,240,216,1.0,Bousse,1
+Koudougou,2,Ouagadougou (Sankaryare),0.9,240,240,0.9,Ouagadougou (Sankaryare),1
+Koudougou,3,Gourcy,0.9,240,216,1.0,Gourcy,1
+Koulikoro Ba,1,Koulikoro Gare,0.8,240,192,1.0,Koulikoro Gare,1
+Koulikoro Ba,2,Faladié,0.8,240,192,1.0,Faladié,1
+Koulikoro Ba,3,Badalabougou,0.8,240,192,1.0,Badalabougou,1
+Koulikoro Gare,1,Koulikoro Ba,0.276,192,192,0.276,Koulikoro Ba,1
+Koulikoro Gare,2,Faladié,1.0,192,192,1.0,Faladié,1
+Koulikoro Gare,3,Badalabougou,1.0,192,192,1.0,Badalabougou,1
+Koundoumaoua,1,Matameye,0.8947,228,204,1.0,Matameye,1
+Koundoumaoua,2,Tessaoua,0.7368,228,192,0.875,Tessaoua,1
+Koundoumaoua,3,Zinder Commune,0.5789,228,180,0.7333,Zinder Commune,1
+Loga,1,Balayara,0.6875,192,132,1.0,Balayara,1
+Loga,2,Filingue,0.375,192,132,0.5455,Filingue,1
+Loga,3,Dogondoutchi,0.5,192,156,0.6154,Dogondoutchi,1
+Maradi Commune,1,Dan Issa,0.8,180,144,1.0,Dan Issa,1
+Maradi Commune,2,Sabon Machi,0.6,180,144,0.75,Sabon Machi,1
+Maradi Commune,3,Tessaoua,0.55,180,156,0.6346,Tessaoua,1
+Matameye,1,Koundoumaoua,0.9444,216,204,1.0,Koundoumaoua,1
+Matameye,2,Tessaoua,0.7778,216,180,0.9333,Tessaoua,1
+Matameye,3,Zinder Commune,0.6111,216,168,0.7857,Zinder Commune,1
+Medine,1,Fadjiguila,0.9375,192,180,1.0,Niarela,1
+Medine,2,Ouolofobougou,0.5417,192,192,0.5417,Fadjiguila,1
+Medine,3,Niarela,0.9792,192,192,0.9792,Dibida,1
+Mopti Digue,1,Mopti Guangal,0.8,240,192,1.0,Mopti Guangal,1
+Mopti Digue,2,Tougan,0.8,240,240,0.8,Tougan,1
+Mopti Digue,3,Gourcy,0.8,240,216,0.8889,Gourcy,1
+Mopti Guangal,1,Mopti Digue,0.0573,192,192,0.0573,Mopti Digue,1
+Mopti Guangal,2,Tougan,1.0,192,192,1.0,Tougan,1
+Mopti Guangal,3,Gourcy,1.0,192,192,1.0,Gourcy,1
+Nguigmi,1,Diffa Commune,1.0,192,192,1.0,Diffa Commune,1
+Nguigmi,2,Goure,0.8125,192,156,1.0,Goure,1
+Nguigmi,3,Dungass,0.6875,192,168,0.7857,Dungass,1
+Niamakoro,1,Faladié,1.0,192,192,1.0,Faladié,1
+Niamakoro,2,Badalabougou,1.0,192,192,1.0,Badalabougou,1
+Niamakoro,3,Dibida,1.0,192,192,1.0,Niarela,1
+Niarela,1,Fadjiguila,0.75,240,180,1.0,Medine,1
+Niarela,2,Medine,0.7708,240,192,0.9635,Fadjiguila,1
+Niarela,3,Medine,0.3833,240,192,0.4792,Dibida,1
+Ouagadougou (Sankaryare),1,Bousse,0.9,240,216,1.0,Bousse,1
+Ouagadougou (Sankaryare),2,Koudougou,0.9,240,240,0.9,Koudougou,1
+Ouagadougou (Sankaryare),3,Kongoussi,0.85,240,228,0.8947,Kongoussi,1
+Ouolofobougou,1,Dibida,1.0,192,192,1.0,Niarela,1
+Ouolofobougou,2,Fadjiguila,0.9375,192,180,1.0,Medine,1
+Ouolofobougou,3,Medine,0.9635,192,192,0.9635,Fadjiguila,1
+Sabon Machi,1,Maradi Commune,0.7059,204,144,1.0,Maradi Commune,1
+Sabon Machi,2,Dan Issa,0.5343,204,168,0.6488,Dan Issa,1
+Sabon Machi,3,Tessaoua,0.4853,204,180,0.55,Tessaoua,1
+Sikasso Centre,1,Sikasso Médine,0.8,240,192,1.0,Sikasso Médine,1
+Sikasso Centre,2,Banfora,0.8,240,240,0.8,Banfora,1
+Sikasso Centre,3,Ségou Château,0.8,240,192,1.0,Ségou Château,1
+Sikasso Médine,1,Sikasso Centre,1.0,192,192,1.0,Sikasso Centre,1
+Sikasso Médine,2,Banfora,1.0,192,192,1.0,Banfora,1
+Sikasso Médine,3,Ségou Château,1.0,192,192,1.0,Ségou Château,1
+Ségou Centre,1,Ségou Château,0.8,240,192,1.0,Ségou Château,1
+Ségou Centre,2,Koulikoro Ba,0.8,240,240,0.8,Koulikoro Gare,1
+Ségou Centre,3,Koulikoro Gare,0.8,240,192,1.0,Koulikoro Ba,1
+Ségou Château,1,Ségou Centre,1.0,192,192,1.0,Ségou Centre,1
+Ségou Château,2,Koulikoro Ba,1.0,192,192,1.0,Koulikoro Gare,1
+Ségou Château,3,Koulikoro Gare,1.0,192,192,1.0,Koulikoro Ba,1
+Tahoua Commune,1,Tounfafi,0.8235,204,168,1.0,Tounfafi,1
+Tahoua Commune,2,Tchintabaraden,0.7647,204,180,0.8667,Tchintabaraden,1
+Tahoua Commune,3,Dogondoutchi,0.5882,204,156,0.7692,Dogondoutchi,1
+Tchintabaraden,1,Tounfafi,0.8125,192,156,1.0,Tounfafi,1
+Tchintabaraden,2,Tahoua Commune,0.8125,192,180,0.8667,Tahoua Commune,1
+Tchintabaraden,3,Sabon Machi,0.6875,192,168,0.7857,Sabon Machi,1
+Tenkodogo,1,Fada N'Gourma,0.95,240,228,1.0,Fada N'Gourma,1
+Tenkodogo,2,Ouagadougou (Sankaryare),0.95,240,240,0.95,Ouagadougou (Sankaryare),1
+Tenkodogo,3,Bousse,0.85,240,216,0.9444,Bousse,1
+Tessaoua,1,Koundoumaoua,0.9412,204,192,1.0,Koundoumaoua,1
+Tessaoua,2,Matameye,0.8235,204,180,0.9333,Matameye,1
+Tessaoua,3,Dan Issa,0.7059,204,168,0.8571,Maradi Commune,1
+Tillaberi Commune,1,Harobanda,1.0,216,216,1.0,Katako,1
+Tillaberi Commune,2,Katako,0.8333,216,180,1.0,Harobanda,1
+Tillaberi Commune,3,Dori,0.8333,216,216,0.8333,Dori,1
+Tombouctou,1,Mopti Digue,1.0,204,204,1.0,Mopti Digue,1
+Tombouctou,2,Mopti Guangal,0.8235,204,168,1.0,Mopti Guangal,1
+Tombouctou,3,Gao,0.8235,204,204,0.8235,Gao,1
+Tougan,1,Gourcy,0.9,240,216,1.0,Gourcy,1
+Tougan,2,Koudougou,0.9,240,240,0.9,Koudougou,1
+Tougan,3,Bousse,0.9,240,216,1.0,Bousse,1
+Tounfafi,1,Tahoua Commune,0.875,192,168,1.0,Tahoua Commune,1
+Tounfafi,2,Tchintabaraden,0.8125,192,156,1.0,Tchintabaraden,1
+Tounfafi,3,Sabon Machi,0.6875,192,156,0.8462,Sabon Machi,1
+Zinder Commune,1,Koundoumaoua,0.9375,192,180,1.0,Koundoumaoua,1
+Zinder Commune,2,Matameye,0.8125,192,168,0.9286,Matameye,1
+Zinder Commune,3,Dungass,0.75,192,180,0.8,Dungass,1

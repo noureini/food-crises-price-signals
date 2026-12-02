@@ -1,0 +1,7 @@
+{
+ "package": "cod-ab-ner",
+ "dataset_date": "[2023-07-20T00:00:00 TO 2025-10-30T23:59:59]",
+ "resource": "ner_admin_boundaries.shp.zip",
+ "url": "https://data.humdata.org/dataset/c0e0998c-b45a-4aea-ac06-c1de1d94e596/resource/b2a4cf8d-da46-4f52-bed0-865160470dac/download/ner_admin_boundaries.shp.zip",
+ "last_modified": "2026-01-26T15:59:13.448422"
+}

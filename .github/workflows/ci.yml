@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      analysis:
+    name: "Reproduction 1/3: data and analysis (steps 01-31)"
+    if: github.event_name == 'workflow_dispatch' && inputs.reproduce
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.24"
+      - run: uv sync --frozen
+      - run: uv run python reproduce.py --stage data
+      - run: uv run python reproduce.py --stage analysis
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: analysis-outputs
+          path: outputs/
+
+  comparison:
+    name: "Reproduction 2/3: comparison models (steps 32-34)"
+    if: github.event_name == 'workflow_dispatch' && inputs.reproduce
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.24"
+      - run: uv sync --frozen
+      - run: uv run python reproduce.py --stage data
+      # the comparison steps read the density signals (07) and Path A (14)
+      - run: |
+          for s in 07_density_signals 14_path_a_exceedance; do
+            uv run python -c "import reproduce, pathlib; d = pathlib.Path('outputs/logs'); d.mkdir(parents=True, exist_ok=True); reproduce.run_step('scripts/analysis/$s.py', d)"
+          done
+      - name: Comparison models, in parallel
+        run: |
+          uv run python - <<'EOF'
+          import pathlib
+          from concurrent.futures import ThreadPoolExecutor
+          import reproduce
+          from sahel_signals.paper import COMPARISON_ENV, COMPARISON_STEPS
+          reproduce.EXTRA_ENV.update(COMPARISON_ENV)
+          d = pathlib.Path("outputs/logs")
+          with ThreadPoolExecutor(len(COMPARISON_STEPS)) as ex:
+              for f in [ex.submit(reproduce.run_step, s, d) for s in COMPARISON_STEPS]:
+                  f.result()
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparison-outputs
+          path: outputs/intermediate/
+
+  verify:
+    name: "Reproduction 3/3: tables and verification"
+    needs: [analysis, comparison]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.24"
+      - run: uv sync --frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: analysis-outputs
+          path: outputs/
+      - uses: actions/download-artifact@v4
+        with:
+          name: comparison-outputs
+          path: outputs/intermediate/
+      - run: uv run python reproduce.py --stage tables
+      - run: uv run python reproduce.py --stage verify
+      - name: Verification report
+        if: always()
+        run: cat outputs/verification_report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-exhibits
+          path: |
+            outputs/figures/
+            outputs/tables/
+            outputs/verification_report.md
+            outputs/logs/

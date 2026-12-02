@@ -1,0 +1,30 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $h=1$ & $h=2$ & $h=3$ & $h=4$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{A. Mean squared error, logit prevalence (lower is better)}} \\
+M0: region + calendar month & 0.149 & 0.155 & 0.150 & 0.154 \\
+M1: M0 + last observed rCSI & 0.090 & 0.132 & 0.145 & 0.164 \\
+M2: M1 + real-time CH & 0.090 & 0.134 & 0.146 & 0.163 \\
+M3: M1 + Path A & 0.090 & 0.136 & 0.161 & 0.182 \\
+M4: M1 + $\mathcal{U}, H, \mathcal{D}, \kappa$ & 0.093 & 0.140 & 0.152 & 0.176 \\
+M5: M2 + $\mathcal{U}, H, \mathcal{D}, \kappa$ & 0.093 & 0.144 & 0.153 & 0.174 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{B. Diebold--Mariano, one-sided $p$ (row model better than comparator)}} \\
+M1 vs M0 & $<$0.001 & $<$0.001 & $<$0.001 & 0.908 \\
+M2 vs M1 & 0.646 & 0.922 & 0.928 & 0.370 \\
+M3 vs M1 & 0.480 & 0.928 & 0.944 & 0.937 \\
+M4 vs M1 & 0.966 & 0.907 & 0.967 & 0.987 \\
+M5 vs M2 & 0.965 & 0.912 & 0.968 & 0.986 \\
+M4 vs M2 & 0.961 & 0.846 & 0.958 & 0.983 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{C. Crisis months (top 20\%), matched alert rate: hit rate / AUC}} \\
+M1 & 0.82 / 0.97 & 0.75 / 0.95 & 0.73 / 0.94 & 0.70 / 0.93 \\
+M2 & 0.82 / 0.97 & 0.75 / 0.95 & 0.73 / 0.94 & 0.70 / 0.93 \\
+M4 & 0.83 / 0.97 & 0.73 / 0.95 & 0.73 / 0.94 & 0.68 / 0.92 \\
+M5 & 0.82 / 0.97 & 0.74 / 0.95 & 0.72 / 0.94 & 0.68 / 0.92 \\
+\midrule
+Forecast months & 25 & 24 & 23 & 22 \\
+Region-months & 587 & 567 & 544 & 522 \\
+\bottomrule
+\end{tabular}

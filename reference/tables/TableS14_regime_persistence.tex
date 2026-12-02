@@ -1,0 +1,27 @@
+\begin{table}[!ht]
+\centering
+\caption*{\textbf{Table S14.}\ \textit{Label persistence is not evidence of a regime: the raw-moment quadrant is \emph{more} persistent, but mechanically so (a windowing artifact).} \\[0.5em]\footnotesize Month-to-month persistence of the density $(\mathcal{D},H)$ quadrant vs a raw-return-moment $(\sigma_{12},\mathrm{kurt}_{12})$ quadrant, same admin2-month series over the \emph{out-of-sample} window (TEST$+$EXTENDED, 2020--2025; the MDN density is frozen on 2003--2019), 40 admin2. Both taxonomies use within-country median splits with the medians \emph{frozen on the training$+$validation window} and applied out of sample. The two are persistent for \emph{different reasons}, which the diagnostics below separate.}
+\vspace{0.6em}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l c c c c}
+\toprule
+Taxonomy & Signal AR(1) & Mean diag. & Markov $G$-test $p$ & Persist.\ under shuffled returns \\
+\midrule
+Density $(\mathcal{D},H)$, \emph{unwindowed} & 0.11\,/\,0.16 & 0.357 & $<$0.001 & --- \\
+Raw $(\sigma,\mathrm{kurt})$, \emph{12-mo window} & 0.88\,/\,0.76 & 0.788 & $<$0.001 & \textbf{0.781} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Per-quadrant persistence (stay-prob.), density taxonomy}} \\[0.2em]
+\quad Equilibrium (low D, low H) & \multicolumn{4}{l}{0.45} \\
+\quad Routine volatility (low D, high H) & \multicolumn{4}{l}{0.22} \\
+\quad New equilibrium (high D, low H) & \multicolumn{4}{l}{0.36} \\
+\quad Alert (high D, high H) & \multicolumn{4}{l}{0.41} \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+\begin{minipage}{0.95\textwidth}
+\scriptsize
+\textit{Notes.} Persistence is not one quantity: two series can be sticky for different reasons. The rolling $(\sigma_{12},\mathrm{kurt}_{12})$ are 12-month windows -- consecutive months share 11 of 12 observations, so they are near-integrated (AR(1) $\approx$ 0.88) \emph{by construction}. Their quadrant's high persistence is a smoothing artifact: it \textbf{survives shuffling each market's returns} (0.781 vs 0.788 real), i.e.\ it is reproducible from noise and reflects the window, not any regime. The density signals $(\mathcal{D},H)$ are \emph{contemporaneous} (no window; AR(1) $\approx$ 0.16), so their quadrant cannot inherit smoothing persistence -- yet it still carries \textbf{significant excess persistence} over the marginal-frequency null ($p=0.001$; 999 draws). That is genuine regime continuity. A Markov $G$-test confirms \emph{both} taxonomies persist far beyond iid (density $G^2=$ large, $p<0.001$; raw larger still), so label persistence, on its own, is not evidence of a regime -- the raw-moment quadrant has \emph{more} of it. What that persistence is depends on its source. The density signals are unwindowed and near-white, and this is the \emph{out-of-sample} window (density frozen on 2003--2019), so their stickiness is genuine (if modest) held-out continuity. The real validation of the taxonomy is economic, not statistical: only the density alert regime carries a persistent, coherent economic consequence (sustained rCSI elevation; Table~\ref{tab:regime_economic_persistence}), which the mechanically-persistent raw-moment partition lacks. \pstar{*}$p<0.05$; \pstar{**}$p<0.01$; \pstar{***}$p<0.001$.
+\end{minipage}
+\label{tab:regime_persistence}
+\end{table}

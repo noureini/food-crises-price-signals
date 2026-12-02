@@ -1,0 +1,12 @@
+{
+  "best_epoch": null,
+  "best_val_loss": NaN,
+  "train_nll_at_val_best": -0.341135,
+  "protocol": "Simple MDN: saved-hparams retrain on train+val (no Optuna).",
+  "variant": "cty3",
+  "seed": 42,
+  "hparams": "models/comparison/cty3/mdn_h1/selected_hparams.json",
+  "n_train": 8125,
+  "n_valid": 1784,
+  "seconds": 32.95567750930786
+}

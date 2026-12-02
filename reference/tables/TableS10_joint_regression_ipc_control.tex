@@ -1,0 +1,49 @@
+\begin{table}[!ht]
+\centering
+\caption*{\textbf{Table S10.}\ \textit{Joint four-signal regression with FEWS NET IPC as a control.}}
+\vspace{0.6em}
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l C{2.2cm} C{2.2cm} C{2.2cm} C{2.2cm}}
+\toprule
+ & $h = 1$ & $h = 2$ & $h = 3$ & $h = 4$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Uncertainty channels}} \\[0.3em]
+$H^{(a)}_t$ & $+0.259$\pstar{*} & $+0.264$\pstar{**} & $+0.251$\pstar{**} & $+0.288$\pstar{**} \\
+ & {\scriptsize(0.099)} & {\scriptsize(0.080)} & {\scriptsize(0.081)} & {\scriptsize(0.073)} \\
+\addlinespace[0.3em]
+$\mathcal{D}^{(a)}_t$ & $+0.147$ & $+0.079$ & $+0.037$ & $-0.034$ \\
+ & {\scriptsize(0.097)} & {\scriptsize(0.076)} & {\scriptsize(0.048)} & {\scriptsize(0.052)} \\
+\addlinespace[0.3em]
+\multicolumn{5}{l}{\textit{Panel B: Planning channels}} \\[0.3em]
+$\kappa^{(a)}_t$ & $+0.182$ & $-0.117$ & $-0.105$ & $+0.231$ \\
+ & {\scriptsize(0.196)} & {\scriptsize(0.199)} & {\scriptsize(0.206)} & {\scriptsize(0.126)} \\
+\addlinespace[0.3em]
+$\mathcal{U}^{(a)}_t$ & $-2.316$ & $-2.104$ & $-2.560$ & $-6.369$\pstar{**} \\
+ & {\scriptsize(1.678)} & {\scriptsize(2.144)} & {\scriptsize(2.202)} & {\scriptsize(1.479)} \\
+\addlinespace[0.3em]
+\multicolumn{5}{l}{\textit{Control}} \\[0.3em]
+IPC$_{a,t}$ & $+0.010$ & $+0.029$ & $+0.030$ & $+0.033$ \\
+ & {\scriptsize(0.023)} & {\scriptsize(0.018)} & {\scriptsize(0.019)} & {\scriptsize(0.026)} \\
+\addlinespace[0.3em]
+\midrule
+$R^2_{\mathrm{within}}$ & 0.026 & 0.050 & 0.042 & 0.028 \\
+Wald $\chi^2_4$ (signals) & 21.5\pstar{***} & 63.5\pstar{***} & 40.7\pstar{***} & 32.2\pstar{***} \\
+WCB $p$ ($H$ / $\mathcal{D}$) & 0.011 / 0.182 & 0.003 / 0.353 & 0.003 / 0.463 & 0.003 / 0.521 \\
+$n$ / admin1 clusters & 1361 / 27 & 1376 / 27 & 1389 / 27 & 1401 / 27 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Shapley contribution to within-$R^2$ (\%)}} \\[0.2em]
+\quad $H^{(a)}_t$ & 50 & 38 & 35 & 25 \\
+\quad $\mathcal{D}^{(a)}_t$ & 34 & 14 & 8 & 2 \\
+\quad $\kappa^{(a)}_t$ & 10 & 33 & 38 & 33 \\
+\quad $\mathcal{U}^{(a)}_t$ & 6 & 12 & 16 & 34 \\
+\quad IPC$_{a,t}$ & 0 & 2 & 3 & 6 \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+\begin{minipage}{0.85\textwidth}
+\scriptsize
+\textit{Notes.} All four density signals enter simultaneously (dependent variable $\mathrm{logit}(\mathrm{rCSI}^{\mathrm{mean}}_{a,t+k})$). Two-way FE (admin2 $+$ year-month); analytical admin1-clustered SEs in parentheses; \textbf{significance from wild-cluster bootstrap} over admin1 clusters. Wald $\chi^2_4$(signals) is the cluster-robust joint test of the four Path B coefficients. The lower panel is the Shapley/LMG decomposition of the within-$R^2$ (FWL value function, validated vs \texttt{dominance-analysis}). The four signals survive jointly beyond the operational IPC assessment; IPC's Shapley contribution is small. \pstar{*}$p<0.05$; \pstar{**}$p<0.01$; \pstar{***}$p<0.001$.
+\end{minipage}
+\label{tab:joint_regression_ipc}
+\end{table}

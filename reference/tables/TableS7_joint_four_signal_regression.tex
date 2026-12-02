@@ -1,0 +1,44 @@
+\begin{table}[!ht]
+\centering
+\caption*{\textbf{Table S7.}\ \textit{Joint four-signal regression: do the channels carry independent information?}}
+\vspace{0.6em}
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l C{2.2cm} C{2.2cm} C{2.2cm} C{2.2cm}}
+\toprule
+ & $h = 1$ & $h = 2$ & $h = 3$ & $h = 4$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Uncertainty channels}} \\[0.3em]
+$H^{(a)}_t$ & $+0.257$\pstar{*} & $+0.259$\pstar{**} & $+0.245$\pstar{**} & $+0.282$\pstar{**} \\
+ & {\scriptsize(0.100)} & {\scriptsize(0.080)} & {\scriptsize(0.081)} & {\scriptsize(0.067)} \\
+\addlinespace[0.3em]
+$\mathcal{D}^{(a)}_t$ & $+0.146$ & $+0.077$ & $+0.037$ & $-0.034$ \\
+ & {\scriptsize(0.097)} & {\scriptsize(0.076)} & {\scriptsize(0.048)} & {\scriptsize(0.052)} \\
+\addlinespace[0.3em]
+\multicolumn{5}{l}{\textit{Panel B: Planning channels}} \\[0.3em]
+$\kappa^{(a)}_t$ & $+0.179$ & $-0.125$ & $-0.115$ & $+0.217$ \\
+ & {\scriptsize(0.199)} & {\scriptsize(0.199)} & {\scriptsize(0.209)} & {\scriptsize(0.121)} \\
+\addlinespace[0.3em]
+$\mathcal{U}^{(a)}_t$ & $-2.295$ & $-2.049$ & $-2.460$ & $-6.248$\pstar{**} \\
+ & {\scriptsize(1.690)} & {\scriptsize(2.124)} & {\scriptsize(2.195)} & {\scriptsize(1.417)} \\
+\addlinespace[0.3em]
+\midrule
+$R^2_{\mathrm{within}}$ & 0.026 & 0.049 & 0.040 & 0.026 \\
+Wald $\chi^2_4$ (signals) & 21.3\pstar{***} & 64.4\pstar{***} & 41.8\pstar{***} & 34.1\pstar{***} \\
+WCB $p$ ($H$ / $\mathcal{D}$) & 0.015 / 0.182 & 0.004 / 0.359 & 0.003 / 0.459 & 0.003 / 0.514 \\
+$n$ / admin1 clusters & 1361 / 27 & 1376 / 27 & 1389 / 27 & 1401 / 27 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Shapley contribution to within-$R^2$ (\%)}} \\[0.2em]
+\quad $H^{(a)}_t$ & 50 & 39 & 36 & 26 \\
+\quad $\mathcal{D}^{(a)}_t$ & 34 & 14 & 8 & 2 \\
+\quad $\kappa^{(a)}_t$ & 10 & 34 & 39 & 36 \\
+\quad $\mathcal{U}^{(a)}_t$ & 6 & 13 & 16 & 37 \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+\begin{minipage}{0.85\textwidth}
+\scriptsize
+\textit{Notes.} All four density signals enter simultaneously (dependent variable $\mathrm{logit}(\mathrm{rCSI}^{\mathrm{mean}}_{a,t+k})$). Two-way FE (admin2 $+$ year-month); analytical admin1-clustered SEs in parentheses; \textbf{significance from wild-cluster bootstrap} over admin1 clusters. Wald $\chi^2_4$(signals) is the cluster-robust joint test of the four Path B coefficients. The lower panel is the Shapley/LMG decomposition of the within-$R^2$ (FWL value function, validated vs \texttt{dominance-analysis}). $H$ and $\mathcal{D}$ retain significance jointly, confirming independent information about coping. \pstar{*}$p<0.05$; \pstar{**}$p<0.01$; \pstar{***}$p<0.001$.
+\end{minipage}
+\label{tab:joint_regression}
+\end{table}

@@ -1,0 +1,44 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Path A versus Path B, admin1-aggregated units (unit-invariance robustness).}
+\begin{tabular}{@{}lccc@{\hskip 1.2em}ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$h=1$ month} & \multicolumn{3}{c}{$h=2$ months} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & (1) A & (2) B & (3) A+B & (1) A & (2) B & (3) A+B \\
+\midrule
+$\bar p^{\,\mathrm{roll}}_{a,t}$ & $-0.066$ &   & $-0.229$ & $-0.294$ &   & $-0.290$ \\
+ & (0.167) &   & (0.210) & (0.176) &   & (0.214) \\[0.15em]
+$\mathcal{U}^{(a)}_t$ &   & $-3.489$ & $-2.792$ &   & $-4.900$ & $-4.090$ \\
+ &   & (2.551) & (2.792) &   & (3.263) & (3.623) \\[0.15em]
+$H^{(a)}_t$ &   & $+0.373$$^{*}$ & $+0.384$$^{**}$ &   & $+0.369$$^{**}$ & $+0.385$$^{**}$ \\
+ &   & (0.123) & (0.123) &   & (0.117) & (0.113) \\[0.15em]
+$\mathcal{D}^{(a)}_t$ &   & $+0.073$ & $+0.065$ &   & $+0.025$ & $+0.019$ \\
+ &   & (0.104) & (0.101) &   & (0.079) & (0.077) \\[0.15em]
+$\kappa^{(a)}_t$ &   & $+0.310$ & $+0.324$ &   & $+0.148$ & $+0.171$ \\
+ &   & (0.241) & (0.244) &   & (0.266) & (0.263) \\[0.15em]
+\midrule
+$n$ (admin1-months) & 940 & 940 & 940 & 947 & 947 & 947 \\
+Within-$R^2$ & 0.000 & 0.030 & 0.032 & 0.005 & 0.036 & 0.040 \\
+Wald $\chi^2_4$(B$\mid$A) & --- & --- & 24.8$^{***}$ & --- & --- & 31.5$^{***}$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Path-level contribution to within-$R^2$ (\%), A$+$B model}} \\[0.2em]
+\quad Path A &  &  & \textbf{4} &  &  & \textbf{11} \\
+\quad Path B &  &  & \textbf{96} &  &  & \textbf{89} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Shapley contribution to within-$R^2$ (\%), A$+$B model}} \\[0.2em]
+\quad $\bar p^{\,\mathrm{roll}}_{a,t}$ &  &  & 5 &  &  & 10 \\
+\quad $\mathcal{U}^{(a)}_t$ &  &  & 10 &  &  & 9 \\
+\quad $H^{(a)}_t$ &  &  & 61 &  &  & 49 \\
+\quad $\mathcal{D}^{(a)}_t$ &  &  & 15 &  &  & 9 \\
+\quad $\kappa^{(a)}_t$ &  &  & 9 &  &  & 23 \\
+\midrule
+Admin1 FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+Year-month FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\linewidth}\vspace{3pt}\footnotesize
+\textit{Notes.} Unit-invariance robustness for the admin2 head-to-head. Signals and Path A are aggregated to admin1 by unweighted mean and the regression is run at \emph{admin1} units (admin1 and year-month FE; admin1-clustered SEs + wild-cluster bootstrap). The signs, significance, and Shapley ordering match the admin2 specification, confirming the head-to-head result does not depend on the spatial unit of analysis. Wald $\chi^2_4$(B$\mid$A) as before; wild-cluster-bootstrap $p$ ($h=1$): $H$ = 0.009, $\mathcal{D}$ = 0.552. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.
+\end{minipage}
+\end{table}

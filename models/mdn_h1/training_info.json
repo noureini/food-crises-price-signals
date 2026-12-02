@@ -1,0 +1,6 @@
+{
+  "best_epoch": null,
+  "best_val_loss": NaN,
+  "train_nll_at_val_best": -0.39678654074668884,
+  "protocol": "Simple MDN: saved-hparams retrain on train+val (no Optuna)."
+}

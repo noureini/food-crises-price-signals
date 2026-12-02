@@ -1,0 +1,12 @@
+{
+  "best_epoch": null,
+  "best_val_loss": NaN,
+  "train_nll_at_val_best": -0.335766,
+  "protocol": "Simple MDN: saved-hparams retrain on train+val (no Optuna).",
+  "variant": "o2014",
+  "seed": 42,
+  "hparams": "models/comparison/o2014/mdn_h1/selected_hparams.json",
+  "n_train": 5037,
+  "n_valid": 1200,
+  "seconds": 24.311792850494385
+}

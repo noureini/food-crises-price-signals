@@ -1,0 +1,35 @@
+# All paths are relative to the repository root (the folder holding
+# pyproject.toml).  They are resolved to absolute paths by
+# sahel_signals.config.load_config().
+
+raw:
+  wfp_bfa: data/raw/wfp/wfp_food_prices_bfa.csv
+  wfp_mli: data/raw/wfp/wfp_food_prices_mli.csv
+  wfp_ner: data/raw/wfp/wfp_food_prices_ner.csv
+  cpi: "data/raw/fao/Consumer price Index_month_year.xlsx"
+  hfid: data/raw/hfid/HFID_hv1.csv
+  cadre_harmonise: data/raw/cadre_harmonise/cadre_harmonise_caf_ipc.xlsx
+
+interim:
+  panel: data/interim/price_panel_merged.parquet
+  features: data/interim/features_engineered.parquet
+  market_gis: data/interim/market_gis_features.parquet
+  market_calendar: data/interim/market_calendar_features.parquet
+  nasa_power_monthly: data/raw/climate/nasa_power_monthly.csv
+
+raw_gis:
+  ne_countries: data/raw/gis/ne_10m_admin_0_countries.shp
+  worldpop_2020: data/raw/gis/worldpop_2020_1km.tif   # folder holding worldpop_<iso3>.tif
+
+processed:
+  train: data/processed/train.parquet
+  validation: data/processed/validation.parquet
+  test: data/processed/test.parquet
+
+# Trained models (the h = 1 MDN used in the paper ships in models/mdn_h1).
+models: models
+
+outputs:
+  figures: outputs/figures
+  tables: outputs/tables
+  logs: outputs/logs

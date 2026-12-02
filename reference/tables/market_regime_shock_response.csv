@@ -1,0 +1,5 @@
+quadrant,n_total,n_shock,n_noshock,P_to_Alert_shock,P_to_Alert_noshock,shock_effect
+Equilibrium,918,93,825,0.16129,0.0981818,0.0631085
+RoutineVol,555,41,514,0.292683,0.20428,0.0884028
+NewEqui,900,121,779,0.0826446,0.161746,-0.0791012
+Alert,599,71,528,0.549296,0.357955,0.191341
