@@ -30,7 +30,7 @@ def test_every_exhibit_is_produced_by_a_pipeline_step():
 def test_exhibit_labels_are_unique_and_complete():
     labels = [ex.label for ex in FIGURES + TABLES]
     assert len(labels) == len(set(labels))
-    expected = ({"Box 1", "Fig. 1", "Fig. 2", "Fig. 3", "Fig. 4",
+    expected = ({"Box 1", "Fig. 1", "Fig. 2", "Fig. 3", "Fig. 3 (out-of-sample)", "Fig. 4",
                  "Table 1", "Table 2A", "Table 2B", "Table 3"}
                 | {f"Fig. S{i}" for i in (1, 2, 3, 4, 6, 7, 8, 9, 10)}   # S5 is a TikZ schematic
                 | {f"Table S{i}" for i in range(1, 36)})

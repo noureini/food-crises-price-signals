@@ -45,7 +45,7 @@ builds them is in `src/sahel_signals/data/`; see
 | File | Content | Built by |
 |---|---|---|
 | `conflict_features.parquet` | Conflict fatalities and events by market-month (admin1 of the market), three ACLED event channels | `sahel_signals.data.fetch_hapi_conflict` |
-| `gee_features.parquet`, `gee_features_extended.parquet` | CHIRPS rainfall, MODIS NDVI and FLDAS soil-moisture anomalies (z-scores vs 2003 – 2019), 50 km cropland-weighted buffers; 2003 – 2022 and 2023 – 2025 | `sahel_signals.data.build_gee_features` (Google Earth Engine) |
+| `gee_features.parquet`, `gee_features_extended.parquet` | CHIRPS rainfall, MODIS NDVI (MOD13Q1 V061) and FLDAS soil-moisture anomalies (z-scores vs 2003 – 2019), 50 km cropland-weighted buffers; 2003 – 2022 and 2023 – 2025 | `sahel_signals.data.build_gee_features` (Google Earth Engine) |
 | `gee_static_buffer_features.parquet` | Static market attributes: distance to capital, terrain slope (NASADEM), travel time (Weiss et al. 2018) | same |
 | `macro_features.parquet` | FAO Cereal Price Index, Brent, CPI returns | `sahel_signals.data.fetch_macro_features` |
 | `substitute_prices.parquet`, `substitute_prices_admin1.parquet` | National and admin1 sorghum / millet returns | `sahel_signals.data.fetch_substitute_prices` |
@@ -101,7 +101,7 @@ their providers' licences.
 - Raleigh, C., Linke, A., Hegre, H., Karlsen, J. (2010). Introducing ACLED. *Journal of Peace Research* 47, 651–660.
 - CILSS (2019). *Cadre Harmonisé: Manuel version 2.0.*
 - Funk, C. et al. (2015). The climate hazards infrared precipitation with stations. *Scientific Data* 2, 150066.
-- Didan, K. (2015). MOD13Q1 MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V006. NASA EOSDIS LP DAAC.
+- Didan, K. (2021). MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V061 (MOD13Q1). NASA EOSDIS LP DAAC, doi:10.5067/MODIS/MOD13Q1.061. Collection 6.1, as used by the code (`MODIS/061/MOD13Q1` in Google Earth Engine).
 - McNally, A. et al. (2017). A land data assimilation system for sub-Saharan Africa food and water security applications. *Scientific Data* 4, 170012.
 - Weiss, D. J. et al. (2018). A global map of travel time to cities to assess inequalities in accessibility in 2015. *Nature* 553, 333–336.
 - WorldPop (2020). Global high resolution population denominators project, doi:10.5258/SOTON/WP00674.

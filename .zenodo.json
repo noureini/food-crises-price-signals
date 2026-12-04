@@ -1,7 +1,7 @@
 {
   "title": "Replication package for: Predicting Food Crises Using Price Signals: A Machine Learning Application in the Sahel Region of West Africa",
   "upload_type": "software",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "<p>Code, data and trained models that reproduce every figure and table of the article <em>Predicting Food Crises Using Price Signals: A Machine Learning Application in the Sahel Region of West Africa</em> (Proceedings of the National Academy of Sciences) and its SI Appendix.</p><p>The package builds a monthly panel of retail millet prices for 57 markets in Burkina Faso, Mali and Niger (2003&ndash;2025), forecasts the full distribution of next month's price change with a Laplace mixture density network, derives four density signals (expected upside, predictive entropy, regime distance and crisis tilt), and relates them to household crisis-level coping (rCSI) at the region-month level. A single command (<code>uv run python reproduce.py</code>) rebuilds the data, runs every analysis and compares each regenerated exhibit with the version in the paper.</p><p>Third-party inputs are redistributed under their providers' licences (see data/README.md). ACLED conflict data are included only as derived aggregates; the raw files can be re-downloaded with the script provided.</p>",
   "creators": [
     {

@@ -161,6 +161,7 @@ Every exhibit, the script that makes it and the file it writes; the same map dri
 | Fig. 1 | `09_fig1_threshold_misses.py` | `figures/Fig1_crisis_return_distributions.pdf` |
 | Fig. 2 | `06_fig2_density_benchmark.py` | `figures/Fig2_density_benchmark.pdf` |
 | Fig. 3 | `10_fig3_crisis_signatures.py` | `figures/Fig3_crisis_signatures.pdf` |
+| Fig. 3 text: out-of-sample signatures (2010–12, 2017–18) | `32_comparison_model_scores.py`, `35_…` | `intermediate/oos_crisis_signatures.csv` |
 | Fig. 4 | `11_fig4_market_regimes.py` | `figures/Fig4_regime_taxonomy.pdf` |
 | Box 1 (episodes) | `25_crisis_typology.py` | `intermediate/typology_crisis_types.csv` |
 | Table 1 | `26_…`, `36_tables_region_design.py` | `tables/Table1_path_a_vs_path_b.tex` |

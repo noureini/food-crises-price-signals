@@ -6,6 +6,8 @@
              market-connection variants, 2020-2025
   Table S27  agreement of regime classifications with the main model
   Table S28  rolling-origin density evaluation
+             (+ intermediate/oos_crisis_signatures.csv: out-of-sample crisis
+             signatures of the rolling-origin models, cited with Fig. 3)
   Table S29  spatial holdout: density scores on the held-out markets
   Table S30  spatial holdout by distance to the nearest training market
 
@@ -140,6 +142,15 @@ def table_models():
             prev = w
         L += [r"\bottomrule", r"\end{tabular}"]
         (TAB / "TableS28_rolling_origins.tex").write_text("\n".join(L) + "\n")
+    # out-of-sample crisis signatures of the rolling-origin models (Fig. 3
+    # text): z-lift of each signal in a documented crisis that falls inside
+    # the origin's three-year test window, against that model's non-crisis months
+    oos = _cat("comparison_oos_crisis_signatures")
+    if oos is not None and "origin" in oos.columns:
+        oos = oos.dropna(subset=["origin"]).astype({"origin": int})
+        oos.insert(1, "test_window", oos.origin.map(lambda o: f"{o}-01..{o + 2}-12"))
+        oos = oos.sort_values(["origin", "crisis", "signal"]).reset_index(drop=True)
+        oos.to_csv(OUT / "oos_crisis_signatures.csv", index=False)
     # spatial holdout: scores on the held-out markets, then by distance from
     # each held-out market to the nearest training or validation market
     spf = OUT / "spatial_holdout_scores.csv"
